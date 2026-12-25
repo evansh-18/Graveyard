@@ -78,6 +78,7 @@ class _GyAnimatedButtonState extends State<GyAnimatedButton>
   late final GySpringDriver _press;
   late final GySpringDriver _shake;
   late final GySpringDriver _morph;
+  bool _hovered = false;
 
   bool get _disabled => !widget.enabled || widget.onPressed == null;
   bool get _interactive =>
@@ -188,6 +189,7 @@ class _GyAnimatedButtonState extends State<GyAnimatedButton>
     final theme = GyTheme.of(context);
     final colors = theme.colors;
     final state = widget.state;
+    final hovered = _hovered && _interactive;
 
     late final Color fill;
     late final Color foreground;
@@ -213,28 +215,30 @@ class _GyAnimatedButtonState extends State<GyAnimatedButton>
     } else {
       switch (widget.variant) {
         case GyButtonVariant.filled:
-          fill = colors.accent;
+          fill = hovered ? colors.accentHover : colors.accent;
           foreground = colors.onAccent;
           side = BorderSide.none;
           shadows = [
             BoxShadow(
-              color: colors.accent.withValues(alpha: 0.7),
+              color: (hovered ? colors.accentHover : colors.accent).withValues(
+                alpha: 0.7,
+              ),
               offset: const Offset(0, 8),
               blurRadius: 22,
               spreadRadius: -10,
             ),
           ];
         case GyButtonVariant.tonal:
-          fill = colors.accentTint;
+          fill = hovered ? colors.accentSoft : colors.accentTint;
           foreground = colors.accentLight;
           side = BorderSide(color: colors.accent.withValues(alpha: 0.22));
         case GyButtonVariant.outlined:
-          fill = const Color(0x00000000);
+          fill = hovered ? colors.raised : const Color(0x00000000);
           foreground = colors.text;
           side = BorderSide(color: colors.hairlineStrong);
         case GyButtonVariant.text:
-          fill = const Color(0x00000000);
-          foreground = colors.accentLight;
+          fill = hovered ? colors.accentTint : const Color(0x00000000);
+          foreground = hovered ? colors.accentHover : colors.accentLight;
           side = BorderSide.none;
       }
     }
@@ -326,6 +330,8 @@ class _GyAnimatedButtonState extends State<GyAnimatedButton>
       enabled: _interactive,
       label: label,
       child: MouseRegion(
+        onEnter: _interactive ? (_) => setState(() => _hovered = true) : null,
+        onExit: _interactive ? (_) => setState(() => _hovered = false) : null,
         cursor: _interactive
             ? SystemMouseCursors.click
             : SystemMouseCursors.basic,

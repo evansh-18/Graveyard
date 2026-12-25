@@ -44,7 +44,7 @@ class GyCard extends StatelessWidget {
     final raised = elevated || selected;
 
     final border = selected
-        ? BorderSide(color: colors.accent.withValues(alpha: 0.35))
+        ? BorderSide(color: colors.accentBorder)
         : BorderSide(color: colors.hairline);
 
     final shadows = raised
@@ -57,7 +57,7 @@ class GyCard extends StatelessWidget {
             ),
             if (selected)
               BoxShadow(
-                color: colors.accent.withValues(alpha: 0.25),
+                color: colors.accentLight.withValues(alpha: 0.25),
                 spreadRadius: 1,
               ),
           ]

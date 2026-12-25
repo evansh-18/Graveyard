@@ -126,7 +126,7 @@ class GyBurnDissolveTransition extends StatelessWidget {
   /// Noise seed origin.
   final Object? origin;
 
-  /// Ember colour. Defaults to spectral violet.
+  /// Ember colour. Defaults to the theme accent.
   final Color? color;
 
   /// Optional progress curve.

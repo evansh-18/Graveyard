@@ -118,7 +118,7 @@ class GyListTile extends StatelessWidget {
             child: Container(
               width: 3,
               decoration: BoxDecoration(
-                color: colors.accent,
+                color: colors.accentLight,
                 borderRadius: const BorderRadius.horizontal(
                   right: Radius.circular(3),
                 ),

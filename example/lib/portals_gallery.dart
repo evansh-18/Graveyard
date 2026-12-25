@@ -310,7 +310,7 @@ String _blurb(GyPortalKind kind) {
     case GyPortalKind.circularInk:
       return 'A circle with a wobbly organic ink edge grows from the origin to reveal the next surface.';
     case GyPortalKind.burnDissolve:
-      return 'The outgoing surface breaks up through procedural noise with a spectral ember edge.';
+      return 'The outgoing surface breaks up through procedural noise with an oxblood ember edge.';
     case GyPortalKind.pixelateMorph:
       return 'The outgoing surface quantizes into chunky pixels, swaps at peak pixelation, then sharpens.';
     case GyPortalKind.genie:

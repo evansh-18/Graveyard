@@ -15,7 +15,7 @@ enum GyIconButtonVariant { filled, tonal, outlined, ghost }
 enum GyIconButtonSize { sm, md, lg }
 
 /// Icon-only action in a squircle or circle.
-class GyIconButton extends StatelessWidget {
+class GyIconButton extends StatefulWidget {
   const GyIconButton({
     super.key,
     required this.icon,
@@ -39,10 +39,17 @@ class GyIconButton extends StatelessWidget {
   final Color? color;
   final String? tooltip;
 
-  bool get _disabled => !enabled || onPressed == null;
+  @override
+  State<GyIconButton> createState() => _GyIconButtonState();
+}
+
+class _GyIconButtonState extends State<GyIconButton> {
+  bool _hovered = false;
+
+  bool get _disabled => !widget.enabled || widget.onPressed == null;
 
   double get _box {
-    switch (size) {
+    switch (widget.size) {
       case GyIconButtonSize.sm:
         return 34;
       case GyIconButtonSize.md:
@@ -53,7 +60,7 @@ class GyIconButton extends StatelessWidget {
   }
 
   double get _iconSize {
-    switch (size) {
+    switch (widget.size) {
       case GyIconButtonSize.sm:
         return 16;
       case GyIconButtonSize.md:
@@ -64,8 +71,8 @@ class GyIconButton extends StatelessWidget {
   }
 
   double get _radius {
-    final circular = shape == GyIconButtonShape.circle;
-    switch (size) {
+    final circular = widget.shape == GyIconButtonShape.circle;
+    switch (widget.size) {
       case GyIconButtonSize.sm:
         return circular ? GyRadii.iconButtonCircleSm : GyRadii.iconButtonSm;
       case GyIconButtonSize.md:
@@ -78,7 +85,8 @@ class GyIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = GyTheme.of(context).colors;
-    final circular = shape == GyIconButtonShape.circle;
+    final circular = widget.shape == GyIconButtonShape.circle;
+    final hovered = _hovered && !_disabled;
 
     late final Color fill;
     late final Color foreground;
@@ -88,27 +96,27 @@ class GyIconButton extends StatelessWidget {
       fill = colors.surface;
       foreground = colors.disabledIcon;
       side = BorderSide(color: colors.hairline);
-    } else if (selected) {
-      fill = colors.accentTint;
-      foreground = color ?? colors.accent;
+    } else if (widget.selected) {
+      fill = hovered ? colors.accentSoft : colors.accentTint;
+      foreground = widget.color ?? colors.accentLight;
       side = BorderSide(color: colors.accentBorder);
     } else {
-      switch (variant) {
+      switch (widget.variant) {
         case GyIconButtonVariant.filled:
-          fill = colors.accent;
-          foreground = color ?? colors.onAccent;
+          fill = hovered ? colors.accentHover : colors.accent;
+          foreground = widget.color ?? colors.onAccent;
           side = BorderSide.none;
         case GyIconButtonVariant.tonal:
-          fill = colors.raised;
-          foreground = color ?? colors.text;
+          fill = hovered ? colors.neutral : colors.raised;
+          foreground = widget.color ?? colors.text;
           side = BorderSide(color: colors.hairline);
         case GyIconButtonVariant.outlined:
-          fill = const Color(0x00000000);
-          foreground = color ?? colors.text;
+          fill = hovered ? colors.raised : const Color(0x00000000);
+          foreground = widget.color ?? colors.text;
           side = BorderSide(color: colors.hairlineStrong);
         case GyIconButtonVariant.ghost:
-          fill = const Color(0x00000000);
-          foreground = color ?? colors.textSecondary;
+          fill = hovered ? colors.raised : const Color(0x00000000);
+          foreground = widget.color ?? colors.textSecondary;
           side = BorderSide.none;
       }
     }
@@ -125,30 +133,34 @@ class GyIconButton extends StatelessWidget {
       height: _box,
       decoration: ShapeDecoration(color: fill, shape: border),
       alignment: Alignment.center,
-      child: Icon(icon, size: _iconSize, color: foreground),
+      child: Icon(widget.icon, size: _iconSize, color: foreground),
     );
 
-    button = Material(
-      type: MaterialType.transparency,
-      child: InkWell(
-        customBorder: gyShapeBorder(radius: _radius, circular: circular),
-        onTap: _disabled ? null : onPressed,
-        mouseCursor: _disabled
-            ? SystemMouseCursors.basic
-            : SystemMouseCursors.click,
-        child: button,
+    button = MouseRegion(
+      onEnter: _disabled ? null : (_) => setState(() => _hovered = true),
+      onExit: _disabled ? null : (_) => setState(() => _hovered = false),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          customBorder: gyShapeBorder(radius: _radius, circular: circular),
+          onTap: _disabled ? null : widget.onPressed,
+          mouseCursor: _disabled
+              ? SystemMouseCursors.basic
+              : SystemMouseCursors.click,
+          child: button,
+        ),
       ),
     );
 
     button = Semantics(
       button: true,
       enabled: !_disabled,
-      label: tooltip,
+      label: widget.tooltip,
       child: button,
     );
 
-    if (tooltip != null) {
-      button = Tooltip(message: tooltip!, child: button);
+    if (widget.tooltip != null) {
+      button = Tooltip(message: widget.tooltip!, child: button);
     }
 
     return button;

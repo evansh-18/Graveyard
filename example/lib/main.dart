@@ -247,7 +247,7 @@ class _GalleryHomeState extends State<GalleryHome> {
                       Expanded(
                         child: GySquircleContainer(
                           radius: 28,
-                          color: const Color.fromRGBO(255, 255, 255, 0.015),
+                          color: colors.surface,
                           padding: const EdgeInsets.all(24),
                           child: _buildPage(),
                         ),
@@ -974,15 +974,23 @@ class _CardPage extends StatelessWidget {
                       GySquircleContainer(
                         height: 100,
                         radius: 18,
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF2A2746), Color(0xFF14161B)],
+                        gradient: LinearGradient(
+                          colors: [colors.initialsStart, colors.surface],
                         ),
                         padding: const EdgeInsets.all(12),
                         alignment: Alignment.bottomCenter,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            for (final h in [34, 52, 40, 70, 58, 84, 64])
+                            for (final (i, h) in [
+                              34,
+                              52,
+                              40,
+                              70,
+                              58,
+                              84,
+                              64,
+                            ].indexed)
                               Expanded(
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
@@ -992,10 +1000,8 @@ class _CardPage extends StatelessWidget {
                                     height: h.toDouble(),
                                     decoration: BoxDecoration(
                                       color: h == 84
-                                          ? colors.accent
-                                          : colors.accent.withValues(
-                                              alpha: 0.35,
-                                            ),
+                                          ? colors.accentHover
+                                          : GyColors.redScale[3 + (i % 5)],
                                       borderRadius: const BorderRadius.vertical(
                                         top: Radius.circular(4),
                                         bottom: Radius.circular(2),
@@ -1333,7 +1339,7 @@ class _BadgePage extends StatelessWidget {
                   const GyAvatar(
                     size: GyAvatarSize.lg,
                     status: GyAvatarStatus.online,
-                    child: GyPortrait.violet(),
+                    child: GyPortrait.oxblood(),
                   ),
                   'status on avatar',
                 ),
@@ -1419,7 +1425,7 @@ class _AvatarPage extends StatelessWidget {
                         cell(
                           portrait(
                             size: item.$1,
-                            art: const GyPortrait.violet(),
+                            art: const GyPortrait.oxblood(),
                           ),
                           item.$2,
                         ),
@@ -1509,7 +1515,7 @@ class _AvatarPage extends StatelessWidget {
                       cell(
                         portrait(
                           size: GyAvatarSize.lg,
-                          art: const GyPortrait.violet(),
+                          art: const GyPortrait.oxblood(),
                           status: GyAvatarStatus.online,
                         ),
                         'online',
@@ -1627,7 +1633,7 @@ class _ChipPage extends StatelessWidget {
                 leading: SizedBox(
                   width: 22,
                   height: 22,
-                  child: ClipOval(child: GyPortrait.violet()),
+                  child: ClipOval(child: GyPortrait.oxblood()),
                 ),
               ),
               GyChip(
@@ -1887,7 +1893,7 @@ class _ListTilePage extends StatelessWidget {
                   children: [
                     GyListTile(
                       leading: const GyAvatar(
-                        child: GyPortrait.violet(),
+                        child: GyPortrait.oxblood(),
                         status: GyAvatarStatus.online,
                       ),
                       title: 'Devansh Indoriya',

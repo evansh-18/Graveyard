@@ -4,6 +4,9 @@
   `GyPortalSwitcher`, and the individual transition widgets.
 * Added a Portals gallery section with swap, replay, progress scrubbing, and
   route push demos.
+* Replaced the violet Relics palette with a Crimson canvas and Oxblood
+  surfaces, type, and accent. Hover and charts use the red scale.
+* Added `GyColors.accentHover` and the `GyColors.redScale` tokens.
 
 # 0.2.0
 

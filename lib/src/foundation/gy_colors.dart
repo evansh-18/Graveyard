@@ -5,8 +5,9 @@ enum GyTone { accent, success, warning, error, neutral }
 
 /// Dark-first color tokens for Graveyard UI.
 ///
-/// Values match the Relics visual spec: canvas, layered surfaces, hairlines,
-/// spectral violet accent, and semantic status colors.
+/// The default palette pairs a Crimson canvas with Oxblood surfaces, type,
+/// and accent. The red scale is used for hover, charts, and readable accent
+/// marks on dark fills.
 class GyColors {
   const GyColors({
     required this.canvas,
@@ -19,6 +20,7 @@ class GyColors {
     required this.textSecondary,
     required this.textFaint,
     required this.accent,
+    required this.accentHover,
     required this.accentLight,
     required this.accentTint,
     required this.accentBorder,
@@ -40,37 +42,64 @@ class GyColors {
     required this.loadingFill,
   });
 
-  /// Default dark palette from the Relics spec.
+  /// Red scale for hover states, charts, and sequential emphasis.
+  static const Color red50 = Color(0xFFFDECEC);
+  static const Color red100 = Color(0xFFF9CFCF);
+  static const Color red200 = Color(0xFFF2A3A3);
+  static const Color red300 = Color(0xFFEA7275);
+  static const Color red400 = Color(0xFFE0474F);
+  static const Color red500 = Color(0xFFD7263D);
+  static const Color red600 = Color(0xFFB51D33);
+  static const Color red700 = Color(0xFF8F182A);
+  static const Color red800 = Color(0xFF691421);
+  static const Color red900 = Color(0xFF430E17);
+
+  /// Ordered red scale from 50 through 900.
+  static const List<Color> redScale = [
+    red50,
+    red100,
+    red200,
+    red300,
+    red400,
+    red500,
+    red600,
+    red700,
+    red800,
+    red900,
+  ];
+
+  /// Default dark palette: Crimson canvas, Oxblood surfaces and accent.
   static const GyColors dark = GyColors(
-    canvas: Color(0xFF0B0C0F),
-    surface: Color(0xFF14161B),
-    raised: Color(0xFF1C1F26),
-    neutral: Color(0xFF23272F),
-    hairline: Color.fromRGBO(255, 255, 255, 0.08),
-    hairlineStrong: Color.fromRGBO(255, 255, 255, 0.14),
-    text: Color(0xFFF4F5F7),
-    textSecondary: Color(0xFF8E95A3),
-    textFaint: Color(0xFF5C6370),
-    accent: Color(0xFF8B7CFF),
-    accentLight: Color(0xFFA79BFF),
-    accentTint: Color.fromRGBO(139, 124, 255, 0.16),
-    accentBorder: Color.fromRGBO(139, 124, 255, 0.45),
-    accentSoft: Color.fromRGBO(139, 124, 255, 0.22),
+    canvas: Color(0xFF0A0A0A),
+    surface: Color(0xFF191111),
+    raised: Color(0xFF221718),
+    neutral: Color(0xFF2F2122),
+    hairline: Color(0xFF2F2122),
+    hairlineStrong: Color(0xFF3F2E2F),
+    text: Color(0xFFEDE3E1),
+    textSecondary: Color(0xFFA18F8D),
+    textFaint: Color(0xFF6E605E),
+    accent: Color(0xFF9B2226),
+    accentHover: red500,
+    accentLight: red300,
+    accentTint: Color.fromRGBO(155, 34, 38, 0.16),
+    accentBorder: red700,
+    accentSoft: Color.fromRGBO(224, 71, 79, 0.22),
     success: Color(0xFF4ADE80),
     warning: Color(0xFFF5B942),
-    error: Color(0xFFF87171),
-    onAccent: Color(0xFF0B0C0F),
-    disabledFill: Color(0xFF1C1F26),
-    disabledText: Color(0xFF5C6370),
-    disabledIcon: Color(0xFF3E434D),
-    chipDisabledText: Color(0xFF4A4F5A),
-    avatarRing: Color(0xFF0E0F13),
-    initialsStart: Color(0xFF2A2746),
-    initialsEnd: Color(0xFF1C1F26),
-    initialsText: Color(0xFFC9C2FF),
-    focusRing: Color.fromRGBO(139, 124, 255, 0.22),
-    errorRing: Color.fromRGBO(248, 113, 113, 0.16),
-    loadingFill: Color.fromRGBO(139, 124, 255, 0.55),
+    error: Color(0xFFE0685C),
+    onAccent: Color(0xFFFFFFFF),
+    disabledFill: Color(0xFF221718),
+    disabledText: Color(0xFF6E605E),
+    disabledIcon: Color(0xFF4A3C3B),
+    chipDisabledText: Color(0xFF5A4C4A),
+    avatarRing: Color(0xFF0A0A0A),
+    initialsStart: red900,
+    initialsEnd: Color(0xFF221718),
+    initialsText: red200,
+    focusRing: Color.fromRGBO(234, 114, 117, 0.22),
+    errorRing: Color.fromRGBO(224, 104, 92, 0.16),
+    loadingFill: Color.fromRGBO(155, 34, 38, 0.55),
   );
 
   final Color canvas;
@@ -83,6 +112,7 @@ class GyColors {
   final Color textSecondary;
   final Color textFaint;
   final Color accent;
+  final Color accentHover;
   final Color accentLight;
   final Color accentTint;
   final Color accentBorder;
@@ -178,6 +208,7 @@ class GyColors {
     Color? textSecondary,
     Color? textFaint,
     Color? accent,
+    Color? accentHover,
     Color? accentLight,
     Color? accentTint,
     Color? accentBorder,
@@ -209,6 +240,7 @@ class GyColors {
       textSecondary: textSecondary ?? this.textSecondary,
       textFaint: textFaint ?? this.textFaint,
       accent: accent ?? this.accent,
+      accentHover: accentHover ?? this.accentHover,
       accentLight: accentLight ?? this.accentLight,
       accentTint: accentTint ?? this.accentTint,
       accentBorder: accentBorder ?? this.accentBorder,

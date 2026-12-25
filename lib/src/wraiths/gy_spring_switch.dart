@@ -135,7 +135,7 @@ class _GySpringSwitchState extends State<GySpringSwitch>
                 shadows: t > 0.05
                     ? [
                         BoxShadow(
-                          color: colors.accent.withValues(alpha: 0.35 * t),
+                          color: colors.accentLight.withValues(alpha: 0.35 * t),
                           blurRadius: 16,
                           spreadRadius: -4,
                         ),

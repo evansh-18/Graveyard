@@ -147,7 +147,7 @@ class _GySkeletonState extends State<GySkeleton> with TickerProviderStateMixin {
   }
 }
 
-/// Three spectral dots that bounce on a spring-timed loop.
+/// Three accent dots that bounce on a spring-timed loop.
 class GyDotsLoader extends StatefulWidget {
   const GyDotsLoader({
     super.key,
@@ -159,7 +159,7 @@ class GyDotsLoader extends StatefulWidget {
   /// Diameter of each dot.
   final double size;
 
-  /// Dot color. Defaults to the spectral accent.
+  /// Dot color. Defaults to the light accent.
   final Color? color;
 
   /// Spring used to shape the bounce curve.
@@ -211,7 +211,7 @@ class _GyDotsLoaderState extends State<GyDotsLoader>
 
   @override
   Widget build(BuildContext context) {
-    final color = widget.color ?? GyTheme.of(context).colors.accent;
+    final color = widget.color ?? GyTheme.of(context).colors.accentLight;
     final curve = GySpringCurve(spring: widget.spring);
 
     return AnimatedBuilder(
@@ -259,7 +259,7 @@ class _Dot extends StatelessWidget {
   }
 }
 
-/// Soft spectral pulse used as a compact activity indicator.
+/// Soft accent pulse used as a compact activity indicator.
 class GyPulseLoader extends StatefulWidget {
   const GyPulseLoader({
     super.key,
@@ -271,7 +271,7 @@ class GyPulseLoader extends StatefulWidget {
   /// Outer diameter.
   final double size;
 
-  /// Pulse color. Defaults to the spectral accent.
+  /// Pulse color. Defaults to the light accent.
   final Color? color;
 
   /// Spring used to shape the pulse curve.
@@ -317,7 +317,7 @@ class _GyPulseLoaderState extends State<GyPulseLoader>
 
   @override
   Widget build(BuildContext context) {
-    final color = widget.color ?? GyTheme.of(context).colors.accent;
+    final color = widget.color ?? GyTheme.of(context).colors.accentLight;
     final curve = GySpringCurve(spring: widget.spring);
 
     return AnimatedBuilder(
@@ -353,7 +353,7 @@ class _GyPulseLoaderState extends State<GyPulseLoader>
   }
 }
 
-/// Rotating spectral ring loader.
+/// Rotating accent ring loader.
 class GyRingLoader extends StatefulWidget {
   const GyRingLoader({
     super.key,
@@ -369,7 +369,7 @@ class GyRingLoader extends StatefulWidget {
   /// Stroke width.
   final double strokeWidth;
 
-  /// Ring color. Defaults to the spectral accent.
+  /// Ring color. Defaults to the light accent.
   final Color? color;
 
   /// Spring used to shape the sweep curve.
@@ -415,7 +415,7 @@ class _GyRingLoaderState extends State<GyRingLoader>
 
   @override
   Widget build(BuildContext context) {
-    final color = widget.color ?? GyTheme.of(context).colors.accent;
+    final color = widget.color ?? GyTheme.of(context).colors.accentLight;
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {

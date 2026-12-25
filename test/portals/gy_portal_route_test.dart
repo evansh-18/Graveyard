@@ -124,12 +124,12 @@ void main() {
       origin: Alignment.bottomRight,
       duration: const Duration(milliseconds: 500),
       reverseDuration: const Duration(milliseconds: 320),
-      color: const Color(0xFF8B7CFF),
+      color: const Color(0xFF9B2226),
     );
     expect(route.kind, GyPortalKind.circularInk);
     expect(route.origin, Alignment.bottomRight);
     expect(route.transitionDuration, const Duration(milliseconds: 500));
     expect(route.reverseTransitionDuration, const Duration(milliseconds: 320));
-    expect(route.color, const Color(0xFF8B7CFF));
+    expect(route.color, const Color(0xFF9B2226));
   });
 }

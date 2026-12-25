@@ -146,7 +146,7 @@ class _GyTextFieldState extends State<GyTextField> {
       ring = [BoxShadow(color: colors.errorRing, spreadRadius: 3)];
     } else if (_focused) {
       labelColor = colors.accentLight;
-      borderColor = colors.accent;
+      borderColor = colors.accentLight;
       ring = [BoxShadow(color: colors.focusRing, spreadRadius: 3)];
     } else {
       labelColor = colors.textSecondary;
@@ -213,7 +213,7 @@ class _GyTextFieldState extends State<GyTextField> {
                     ...?widget.inputFormatters,
                   ],
                   autofocus: widget.autofocus,
-                  cursorColor: colors.accent,
+                  cursorColor: colors.accentLight,
                   cursorWidth: 1.5,
                   style: type.body.copyWith(
                     color: colors.text,

@@ -11,12 +11,12 @@ class GyPortrait extends StatelessWidget {
     required this.shirt,
   });
 
-  const GyPortrait.violet({super.key})
-    : backgroundStart = const Color(0xFF3A3470),
-      backgroundEnd = const Color(0xFF1B1A33),
+  const GyPortrait.oxblood({super.key})
+    : backgroundStart = const Color(0xFF691421),
+      backgroundEnd = const Color(0xFF191111),
       skin = const Color(0xFFE8C4A8),
-      hair = const Color(0xFF2A2233),
-      shirt = const Color(0xFF8B7CFF);
+      hair = const Color(0xFF2A1818),
+      shirt = const Color(0xFFD7263D);
 
   const GyPortrait.green({super.key})
     : backgroundStart = const Color(0xFF1F4A44),
@@ -162,13 +162,13 @@ class _NightPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF2B2750), Color(0xFF0F1016)],
+          colors: [Color(0xFF430E17), Color(0xFF0A0A0A)],
         ).createShader(rect),
     );
     canvas.drawCircle(
       Offset(size.width * 0.70, size.height * 0.28),
       size.width * 0.11,
-      Paint()..color = const Color(0xE6C9C2FF),
+      Paint()..color = const Color(0xE6EDE3E1),
     );
     final ridge = Path()
       ..moveTo(0, size.height * 0.74)
@@ -179,7 +179,7 @@ class _NightPainter extends CustomPainter {
       ..lineTo(size.width, size.height)
       ..lineTo(0, size.height)
       ..close();
-    canvas.drawPath(ridge, Paint()..color = const Color(0xFF1C1F26));
+    canvas.drawPath(ridge, Paint()..color = const Color(0xFF221718));
     final front = Path()
       ..moveTo(0, size.height * 0.85)
       ..lineTo(size.width * 0.34, size.height * 0.64)
@@ -189,7 +189,7 @@ class _NightPainter extends CustomPainter {
       ..lineTo(size.width, size.height)
       ..lineTo(0, size.height)
       ..close();
-    canvas.drawPath(front, Paint()..color = const Color(0xFF14161B));
+    canvas.drawPath(front, Paint()..color = const Color(0xFF191111));
   }
 
   @override

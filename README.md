@@ -8,7 +8,7 @@ Dark-first Flutter design system with continuous iPhone-style squircles.
 
 ![Relics gallery](https://raw.githubusercontent.com/evansh-18/Graveyard/main/screenshots/relics.png)
 
-**Relics** are the static interface components. **Wraiths** are the spring-driven animated counterparts. **Portals** are the shader-and-morph screen transitions. All three share the Graveyard visual identity — canvas `#0B0C0F`, spectral violet `#8B7CFF`, and true superellipse corners via `RoundedSuperellipseBorder`.
+**Relics** are the static interface components. **Wraiths** are the spring-driven animated counterparts. **Portals** are the shader-and-morph screen transitions. All three share the Graveyard visual identity — Crimson canvas `#0A0A0A`, Oxblood surfaces and accent `#9B2226`, and true superellipse corners via `RoundedSuperellipseBorder`.
 
 ## Relics
 
@@ -33,9 +33,9 @@ Dark-first Flutter design system with continuous iPhone-style squircles.
 | `GyPressable` | Spring scale, hover glow, and optional haptics |
 | `GyAnimatedButton` | Press feedback with idle / loading / success / error morphs |
 | `GySegmentedControl` | Squircle pill whose thumb glides on a spring |
-| `GySpringSwitch` | Stretching thumb toggle with a violet track glow |
+| `GySpringSwitch` | Stretching thumb toggle with an oxblood track glow |
 | `GyExpandable` | Accordion with spring height, fade, and chevron |
-| `GyTiltCard` | 3D pointer tilt and spectral border spotlight |
+| `GyTiltCard` | 3D pointer tilt and accent border spotlight |
 | `GyDynamicToast` | Dynamic-island banner with overlay helpers |
 | `GyStaggeredList` | Cascading spring slide and fade |
 | `GySkeleton` | Shimmer placeholder plus `GyDotsLoader`, `GyPulseLoader`, `GyRingLoader` |
@@ -47,7 +47,7 @@ Dark-first Flutter design system with continuous iPhone-style squircles.
 | --- | --- |
 | `GyLiquidRippleTransition` | Water ripple from a tap origin with wave-crest refraction |
 | `GyCircularInkTransition` | Growing circle with a wobbly organic ink edge |
-| `GyBurnDissolveTransition` | Procedural burn with a spectral ember edge |
+| `GyBurnDissolveTransition` | Procedural burn with an oxblood ember edge |
 | `GyPixelateMorphTransition` | Quantize, swap at peak pixelation, then sharpen |
 | `GyGenieTransition` | macOS-style squeeze into a target icon or button rect |
 | `GyLiquidMetaballTransition` | Gooey pill-to-squircle morph |
