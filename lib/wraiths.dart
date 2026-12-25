@@ -4,6 +4,7 @@ library;
 
 export 'src/wraiths/gy_animated_button.dart';
 export 'src/wraiths/gy_animated_counter.dart';
+export 'src/wraiths/gy_border_beam.dart';
 export 'src/wraiths/gy_dynamic_toast.dart';
 export 'src/wraiths/gy_expandable.dart';
 export 'src/wraiths/gy_loaders.dart';

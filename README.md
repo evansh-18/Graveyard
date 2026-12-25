@@ -33,6 +33,7 @@ Dark-first Flutter design system with continuous iPhone-style squircles.
 | `GyDynamicToast` | Dynamic-island banner with overlay helpers |
 | `GyStaggeredList` | Cascading spring slide and fade |
 | `GySkeleton` | Shimmer placeholder plus `GyDotsLoader`, `GyPulseLoader`, `GyRingLoader` |
+| `GyBorderBeam` | Squircle container with rotate, line, and pulse glowing beams |
 
 ## Install
 
@@ -113,9 +114,16 @@ GyDynamicToast.show(
   title: 'Relic archived',
   tone: GyTone.success,
 );
+
+GyBorderBeam(
+  type: GyBorderBeamType.rotate, // line, pulse
+  child: Text('Vault sealed'),
+);
 ```
 
-Wraiths default to `GySprings.snappy`, `bouncy`, `gentle`, or `stiff`. Pass a custom `SpringDescription` to override. When `MediaQuery.disableAnimationsOf(context)` is true, motion jumps to the end state and loaders render a static frame.
+Wraiths default to `GySprings.snappy`, `bouncy`, `gentle`, or `stiff`. Pass a custom `SpringDescription` to override. When `MediaQuery.disableAnimationsOf(context)` is true, motion jumps to the end state and loaders render a static frame. `GyBorderBeam` freezes travelling beams to a still squircle outline.
+
+`GyBorderBeam` loads fragment shaders from `packages/graveyard/shaders/` and falls back to a squircle stroke when shaders are unavailable. See `LICENSE_THIRD_PARTY` for the BorderBeamKit MIT notice.
 
 ## Foundation
 
@@ -133,7 +141,7 @@ The gallery walks through every Relics and Wraiths component and variant.
 ## Roadmap
 
 1. **Relics** — static components
-2. **Wraiths** — spring motion, press, counters, toasts, and loaders (this release)
+2. **Wraiths** — spring motion, press, counters, toasts, loaders, and border beams (this release)
 3. Overlays — sheets, dialogs, and menus
 4. Navigation — bars, rails, and tabs
 5. Data display — tables, stats, and charts
@@ -141,3 +149,6 @@ The gallery walks through every Relics and Wraiths component and variant.
 ## License
 
 MIT © 2026 Devansh Indoriya
+
+Border beam shaders, spec, and layer math are adapted from BorderBeamKit
+(Jakub Antalik, MIT). See `LICENSE_THIRD_PARTY`.

@@ -56,6 +56,7 @@ void main() {
       'Dynamic Toast': 'GyDynamicToast',
       'Staggered List': 'GyStaggeredList',
       'Skeleton & Loaders': 'GySkeleton',
+      'Border Beam': 'GyBorderBeam',
     };
 
     for (final entry in pages.entries) {

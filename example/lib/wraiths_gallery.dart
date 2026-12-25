@@ -29,8 +29,10 @@ class WraithsGalleryPage extends StatelessWidget {
         return const ToastDemo();
       case 8:
         return const StaggeredDemo();
-      default:
+      case 9:
         return const SkeletonDemo();
+      default:
+        return const BorderBeamDemo();
     }
   }
 }
@@ -566,6 +568,145 @@ class _SkeletonDemoState extends State<SkeletonDemo> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class BorderBeamDemo extends StatefulWidget {
+  const BorderBeamDemo({super.key});
+
+  @override
+  State<BorderBeamDemo> createState() => _BorderBeamDemoState();
+}
+
+class _BorderBeamDemoState extends State<BorderBeamDemo> {
+  GyBorderBeamType _type = GyBorderBeamType.rotate;
+  GyBorderBeamColor _palette = GyBorderBeamColor.spectral;
+  bool _active = true;
+  double _glow = 1;
+  double _stroke = 1.5;
+  double _radius = 30;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = GyTheme.of(context);
+    return Center(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const _DemoLabel('Squircle glow · rotate, line, pulse'),
+            const SizedBox(height: 18),
+            GyBorderBeam(
+              type: _type,
+              colorVariant: _palette,
+              active: _active,
+              glowIntensity: _glow,
+              strokeWidth: _stroke,
+              radius: _radius,
+              width: 320,
+              pulseOutside: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Border beam', style: theme.typography.title),
+                  const SizedBox(height: 8),
+                  Text(
+                    'The beam follows the same continuous squircle as the stone surface.',
+                    style: theme.typography.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 22),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final type in GyBorderBeamType.values)
+                  GyChip(
+                    label: type.name[0].toUpperCase() + type.name.substring(1),
+                    selected: _type == type,
+                    onSelected: (_) => setState(() => _type = type),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final palette in GyBorderBeamColor.values)
+                  GyChip(
+                    label: palette.name[0].toUpperCase() +
+                        palette.name.substring(1),
+                    selected: _palette == palette,
+                    onSelected: (_) => setState(() => _palette = palette),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                GySpringSwitch(
+                  value: _active,
+                  onChanged: (value) => setState(() => _active = value),
+                ),
+                const SizedBox(width: 12),
+                Text(_active ? 'Beam on' : 'Beam off'),
+              ],
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: 320,
+              child: Column(
+                children: [
+                  _slider('Glow', _glow, 0.2, 1, (v) => setState(() => _glow = v)),
+                  _slider(
+                    'Stroke',
+                    _stroke,
+                    1,
+                    4,
+                    (v) => setState(() => _stroke = v),
+                  ),
+                  _slider(
+                    'Radius',
+                    _radius,
+                    12,
+                    34,
+                    (v) => setState(() => _radius = v),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _slider(
+    String label,
+    double value,
+    double min,
+    double max,
+    ValueChanged<double> onChanged,
+  ) {
+    return Row(
+      children: [
+        SizedBox(width: 64, child: Text(label)),
+        Expanded(
+          child: Slider(
+            value: value,
+            min: min,
+            max: max,
+            onChanged: onChanged,
+          ),
+        ),
+      ],
     );
   }
 }

@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'portraits.dart';
 import 'wraiths_gallery.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await GyBorderBeam.precache();
   runApp(const GraveyardGalleryApp());
 }
 
@@ -68,6 +70,7 @@ class _GalleryHomeState extends State<GalleryHome> {
     ('08', 'Dynamic Toast', 'GyDynamicToast'),
     ('09', 'Staggered List', 'GyStaggeredList'),
     ('10', 'Skeleton & Loaders', 'GySkeleton'),
+    ('11', 'Border Beam', 'GyBorderBeam'),
   ];
 
   List<(String, String, String)> get _pages =>
@@ -132,7 +135,7 @@ class _GalleryHomeState extends State<GalleryHome> {
                     Text('·', style: TextStyle(color: colors.textSecondary)),
                     const SizedBox(width: 10),
                     Text(
-                      '${page.$1} / 10',
+                      '${page.$1} / ${_pages.length.toString().padLeft(2, '0')}',
                       style: theme.typography.overline.copyWith(
                         color: colors.accentLight,
                       ),

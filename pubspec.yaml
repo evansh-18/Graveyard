@@ -21,3 +21,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/beam-spec.json
+  shaders:
+    - shaders/beam_rotate.frag
+    - shaders/beam_blob.frag
