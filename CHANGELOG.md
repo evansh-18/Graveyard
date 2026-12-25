@@ -1,3 +1,10 @@
+# 0.3.0
+
+* Added Portals: ten shader-and-morph transitions, `GyPortalRoute`,
+  `GyPortalSwitcher`, and the individual transition widgets.
+* Added a Portals gallery section with swap, replay, progress scrubbing, and
+  route push demos.
+
 # 0.2.0
 
 * Added Wraiths: spring-driven motion components, loaders, toasts, and
