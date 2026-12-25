@@ -19,7 +19,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
   }
 
-  testWidgets('rotate beam wraps a squircle container', (tester) async {
+  testWidgets('rotate beam wraps the child', (tester) async {
     await pumpBeam(
       tester,
       const GyBorderBeam(
@@ -30,12 +30,10 @@ void main() {
     );
     expect(find.text('Rotate'), findsOneWidget);
     expect(find.byType(GyBorderBeam), findsOneWidget);
-    expect(find.byType(GySquircleContainer), findsOneWidget);
     expect(find.byType(CustomPaint), findsWidgets);
-    expect(find.byType(ClipRSuperellipse), findsWidgets);
   });
 
-  testWidgets('line beam wraps a squircle container', (tester) async {
+  testWidgets('line beam wraps the child', (tester) async {
     await pumpBeam(
       tester,
       const GyBorderBeam(
@@ -46,10 +44,10 @@ void main() {
       ),
     );
     expect(find.text('Line'), findsOneWidget);
-    expect(find.byType(GySquircleContainer), findsOneWidget);
+    expect(find.byType(GyBorderBeam), findsOneWidget);
   });
 
-  testWidgets('pulse beam wraps a squircle container', (tester) async {
+  testWidgets('pulse beam wraps the child', (tester) async {
     await pumpBeam(
       tester,
       const GyBorderBeam(
@@ -60,16 +58,14 @@ void main() {
       ),
     );
     expect(find.text('Pulse'), findsOneWidget);
-    expect(find.byType(GySquircleContainer), findsOneWidget);
+    expect(find.byType(GyBorderBeam), findsOneWidget);
   });
 
-  testWidgets('custom props reach the squircle and beam', (tester) async {
-    const accent = Color(0xFF00FFAA);
+  testWidgets('custom props reach the beam', (tester) async {
     await pumpBeam(
       tester,
       const GyBorderBeam(
-        color: accent,
-        strokeWidth: 2.5,
+        colorVariant: GyBorderBeamColor.ocean,
         glowIntensity: 0.6,
         duration: Duration(milliseconds: 1400),
         radius: 18,
@@ -81,21 +77,15 @@ void main() {
       ),
     );
     expect(find.text('Custom'), findsOneWidget);
-    final container = tester.widget<GySquircleContainer>(
-      find.byType(GySquircleContainer),
-    );
-    expect(container.radius, 18);
-    expect(container.width, 200);
-    expect(container.height, 88);
-    expect(container.color, const Color(0xFF1C1F26));
     final beam = tester.widget<GyBorderBeam>(find.byType(GyBorderBeam));
-    expect(beam.strokeWidth, 2.5);
     expect(beam.glowIntensity, 0.6);
     expect(beam.duration, const Duration(milliseconds: 1400));
-    expect(beam.color, accent);
+    expect(beam.radius, 18);
+    expect(beam.colorVariant, GyBorderBeamColor.ocean);
+    expect(beam.surfaceColor, const Color(0xFF1C1F26));
   });
 
-  testWidgets('reduced motion keeps a still squircle beam', (tester) async {
+  testWidgets('reduced motion keeps a still beam outline', (tester) async {
     await pumpBeam(
       tester,
       const GyBorderBeam(
@@ -107,11 +97,10 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 700));
     expect(find.text('Still'), findsOneWidget);
-    expect(find.byType(GySquircleContainer), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('inactive beam still shows the squircle child', (tester) async {
+  testWidgets('inactive beam still shows the child', (tester) async {
     await pumpBeam(
       tester,
       const GyBorderBeam(
@@ -122,6 +111,6 @@ void main() {
       ),
     );
     expect(find.text('Idle'), findsOneWidget);
-    expect(find.byType(GySquircleContainer), findsOneWidget);
+    expect(find.byType(GyBorderBeam), findsOneWidget);
   });
 }

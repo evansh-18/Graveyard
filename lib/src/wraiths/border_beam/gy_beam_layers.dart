@@ -1,6 +1,5 @@
 // Turns (spec, options, size, time) into the list of shader layers to draw.
 // Plain Dart with no Flutter imports, so it can be tested on its own.
-// Port of BorderBeamKit (c) 2026 Jakub Antalik, MIT. See LICENSE_THIRD_PARTY.
 import 'dart:math' as math;
 
 import 'gy_beam_types.dart';
@@ -21,19 +20,14 @@ class BeamConfig {
     required this.strength,
     required this.tuning,
     required this.reduceMotion,
-    this.strokeWidth,
-    this.tint,
   });
 
   final GyBeamSize size;
   final GyBeamColorVariant variant;
   final bool dark, staticColors, reduceMotion;
-  final double? duration, borderRadius, brightness, saturation, strokeWidth;
+  final double? duration, borderRadius, brightness, saturation;
   final double hueRange, strength;
   final GyBeamTuning tuning;
-
-  /// Optional RGB tint in 0..1. Used by the spectral Graveyard default.
-  final List<double>? tint;
 }
 
 /// One shader pass. Coordinates are local to the layer's own box.
@@ -223,38 +217,16 @@ class BeamLayers {
       _m(_m(_m(spec['sizeThemePresets'])[config.size.key])[_theme]);
   Json get _sizeConfig => _m(_m(spec['sizePresets'])[config.size.key]);
   double get radius => config.borderRadius ?? _n(_sizeConfig['borderRadius']);
-  double get _borderWidth =>
-      config.strokeWidth ?? _n(_sizeConfig['borderWidth']);
+  double get _borderWidth => _n(_sizeConfig['borderWidth']);
   double get _brightness =>
       config.brightness ??
       (_themeConfig['brightness'] as num?)?.toDouble() ??
       _n(_defaults['brightnessFallback']);
   double get _saturation => config.saturation ?? _n(_themeConfig['saturation']);
-  bool get _spectral => config.variant == GyBeamColorVariant.spectral;
   bool get _mono => config.variant == GyBeamColorVariant.mono;
-  bool get _static => _mono || _spectral || config.staticColors;
+  bool get _static => _mono || config.staticColors;
   double get _monoMul => _mono ? _n(_defaults['monoOpacityMultiplier']) : 1;
-  String get _variant => _mono
-      ? 'mono'
-      : (_spectral ? 'colorful' : config.variant.name);
-
-  List<double> _tint(List<double> rgba) {
-    final tint = config.tint;
-    if (!_spectral || tint == null) {
-      return rgba;
-    }
-    // Recolor vivid source blobs toward the Graveyard accent while keeping
-    // enough of the original luminance that the travelling highlight stays bright.
-    const mix = 0.78;
-    final lum = 0.2126 * rgba[0] + 0.7152 * rgba[1] + 0.0722 * rgba[2];
-    final lift = 0.55 + 0.45 * lum;
-    return [
-      (rgba[0] * (1 - mix) + tint[0] * lift * mix).clamp(0.0, 1.0),
-      (rgba[1] * (1 - mix) + tint[1] * lift * mix).clamp(0.0, 1.0),
-      (rgba[2] * (1 - mix) + tint[2] * lift * mix).clamp(0.0, 1.0),
-      rgba[3],
-    ];
-  }
+  String get _variant => config.variant.name;
   double _duration(String family) =>
       config.duration ?? _n(_m(_defaults['duration'])[family]);
   double get _strength => config.strength.clamp(0.0, 1.0);
@@ -283,7 +255,7 @@ class BeamLayers {
     List<double> blobs(Object? list, {double scale = 1, double? alpha}) => [
       for (final b in _l(list).map(_m))
         ...() {
-          final c = _tint(_rgba(b['color']));
+          final c = _rgba(b['color']);
           final pos = _pair(b['pos']);
           final size = _pair(b['size']);
           return [
@@ -503,14 +475,13 @@ class BeamLayers {
     final stroke = <double>[];
     final highlight = _m(_m(line['whiteHighlight'])[_theme]);
     final c = (highlight['onBlack'] as bool? ?? false) ? 0.0 : 1.0;
-    final highlightRgb = _tint([c, c, c, 1]).sublist(0, 3);
     stroke.addAll(
       _stopBlob(
         _n(highlight['w']) * wm,
         _n(highlight['h']) * hm,
         bx,
         h + _n(highlight['yOffset']),
-        highlightRgb,
+        [c, c, c],
         [
           for (final s in _l(highlight['stops']))
             [_n(_l(s)[0]) / 100, _n(_l(s)[1])],
@@ -518,7 +489,7 @@ class BeamLayers {
       ),
     );
     for (final e in _l(_m(_m(palettes['line'])[_variant])[_theme]).map(_m)) {
-      final color = _tint(_rgba(e['color']));
+      final color = _rgba(e['color']);
       stroke.addAll(
         _simpleBlob(
           _n(e['sizeW']) * wm,
@@ -533,7 +504,7 @@ class BeamLayers {
 
     final inner = <double>[];
     for (final e in _l(_m(palettes['lineInner'])[_variant]).map(_m)) {
-      final color = _tint(_rgba(e['color']));
+      final color = _rgba(e['color']);
       inner.addAll(
         _simpleBlob(
           _n(e['sizeW']) * wm,
@@ -558,10 +529,9 @@ class BeamLayers {
           _n(gh['base']) * mult(gh['mult']),
           xPct == null ? bx : xPct / 100 * w,
           h + _n(g['yOffPx']),
-          _tint([
+          [
             for (final key in ['r', 'g', 'b']) _n(stops[0][key]) / 255,
-            1,
-          ]).sublist(0, 3),
+          ],
           [
             for (final s in stops) [_n(s['pos']), _n(s['a'])],
           ],
@@ -657,7 +627,7 @@ class BeamLayers {
           _pair(palette[i]['size'])[1],
           _pair(palette[i]['pos'])[0] / 100,
           _pair(palette[i]['pos'])[1] / 100,
-          _tint(_rgba(palette[i]['color'])),
+          _rgba(palette[i]['color']),
         ),
     ];
 
@@ -676,7 +646,7 @@ class BeamLayers {
             _n(e['h']),
             frac(e['x'], pos[0]),
             frac(e['y'], pos[1]),
-            _tint(_rgba(src['color'])),
+            _rgba(src['color']),
           );
         }(),
     ];

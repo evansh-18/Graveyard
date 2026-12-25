@@ -33,7 +33,7 @@ Dark-first Flutter design system with continuous iPhone-style squircles.
 | `GyDynamicToast` | Dynamic-island banner with overlay helpers |
 | `GyStaggeredList` | Cascading spring slide and fade |
 | `GySkeleton` | Shimmer placeholder plus `GyDotsLoader`, `GyPulseLoader`, `GyRingLoader` |
-| `GyBorderBeam` | Squircle container with rotate, line, and pulse glowing beams |
+| `GyBorderBeam` | Rotate, line, and pulse glowing border beams |
 
 ## Install
 
@@ -121,9 +121,9 @@ GyBorderBeam(
 );
 ```
 
-Wraiths default to `GySprings.snappy`, `bouncy`, `gentle`, or `stiff`. Pass a custom `SpringDescription` to override. When `MediaQuery.disableAnimationsOf(context)` is true, motion jumps to the end state and loaders render a static frame. `GyBorderBeam` freezes travelling beams to a still squircle outline.
+Wraiths default to `GySprings.snappy`, `bouncy`, `gentle`, or `stiff`. Pass a custom `SpringDescription` to override. When `MediaQuery.disableAnimationsOf(context)` is true, motion jumps to the end state and loaders render a static frame. `GyBorderBeam` freezes travelling beams to a still rounded outline.
 
-`GyBorderBeam` loads fragment shaders from `packages/graveyard/shaders/` and falls back to a squircle stroke when shaders are unavailable. See `LICENSE_THIRD_PARTY` for the BorderBeamKit MIT notice.
+`GyBorderBeam` uses the same shaders, spec, layer math, and painter as the original `border_beam` project. Call `GyBorderBeam.precache()` before `runApp`. See `LICENSE_THIRD_PARTY` for the BorderBeamKit MIT notice.
 
 ## Foundation
 

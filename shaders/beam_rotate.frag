@@ -1,7 +1,5 @@
 #version 460 core
 // Port of BorderBeamKit (c) 2026 Jakub Antalik, MIT. See LICENSE_THIRD_PARTY.
-// Corner geometry uses a continuous superellipse squircle to match Graveyard's
-// RoundedSuperellipseBorder / ClipRSuperellipse.
 #include <flutter/runtime_effect.glsl>
 precision highp float;
 
@@ -20,30 +18,9 @@ uniform vec2 uMask[10];  // conic beam-window stops
 const float PI = 3.14159265359;
 out vec4 fragColor;
 
-// Flutter RSuperellipse exponent grows with size/radius. Fit to the engine
-// lookup (ratio 2 → n 2, ratio 5 → n 6.43).
-float squircleN(vec2 halfSize, float radius) {
-  float a = min(halfSize.x, halfSize.y);
-  float ratio = a * 2.0 / max(radius, 0.001);
-  return clamp(1.48 * ratio - 0.96, 2.0, 8.0);
-}
-
-// Continuous-corner squircle SDF. Straight edges match a rounded rect; the
-// corner uses a superellipse so the beam follows ClipRSuperellipse.
-float squircleSDF(vec2 p, vec2 halfSize, float radius) {
-  float r = min(max(radius, 0.0), min(halfSize.x, halfSize.y));
-  vec2 q = abs(p) - halfSize + r;
-  if (r <= 0.001) {
-    vec2 d = abs(p) - halfSize;
-    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
-  }
-  if (q.x > 0.0 && q.y > 0.0) {
-    float n = squircleN(halfSize, r);
-    vec2 u = max(q, vec2(0.0)) / r;
-    float d = pow(pow(u.x, n) + pow(u.y, n), 1.0 / n);
-    return (d - 1.0) * r;
-  }
-  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+float roundedRectSDF(vec2 p, vec2 halfSize, float radius) {
+  vec2 q = abs(p) - halfSize + radius;
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
 }
 
 // Premultiplied source-over.
@@ -106,10 +83,10 @@ void main() {
   vec2 rel = position - center;
   fragColor = vec4(0.0);
 
-  float outerSDF = squircleSDF(rel, center, radius);
+  float outerSDF = roundedRectSDF(rel, center, radius);
   float geom = 1.0 - smoothstep(-1.0, 0.0, outerSDF);
   if (kind != 1) {
-    float innerSDF = squircleSDF(rel, center - borderWidth, max(radius - borderWidth, 0.0));
+    float innerSDF = roundedRectSDF(rel, center - borderWidth, max(radius - borderWidth, 0.0));
     geom -= 1.0 - smoothstep(-1.0, 0.0, innerSDF);
   }
   if (geom <= 0.0) return;

@@ -1,7 +1,5 @@
 #version 460 core
 // Port of BorderBeamKit (c) 2026 Jakub Antalik, MIT. See LICENSE_THIRD_PARTY.
-// Corner geometry uses a continuous superellipse squircle to match Graveyard's
-// RoundedSuperellipseBorder / ClipRSuperellipse.
 #include <flutter/runtime_effect.glsl>
 precision highp float;
 
@@ -18,26 +16,9 @@ uniform vec4 uBlobs[52];
 const float PI = 3.14159265359;
 out vec4 fragColor;
 
-float squircleN(vec2 halfSize, float radius) {
-  float a = min(halfSize.x, halfSize.y);
-  float ratio = a * 2.0 / max(radius, 0.001);
-  return clamp(1.48 * ratio - 0.96, 2.0, 8.0);
-}
-
-float squircleSDF(vec2 p, vec2 halfSize, float radius) {
-  float r = min(max(radius, 0.0), min(halfSize.x, halfSize.y));
-  vec2 q = abs(p) - halfSize + r;
-  if (r <= 0.001) {
-    vec2 d = abs(p) - halfSize;
-    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
-  }
-  if (q.x > 0.0 && q.y > 0.0) {
-    float n = squircleN(halfSize, r);
-    vec2 u = max(q, vec2(0.0)) / r;
-    float d = pow(pow(u.x, n) + pow(u.y, n), 1.0 / n);
-    return (d - 1.0) * r;
-  }
-  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+float roundedRectSDF(vec2 p, vec2 halfSize, float radius) {
+  vec2 q = abs(p) - halfSize + radius;
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
 }
 
 // Premultiplied source-over.
@@ -53,41 +34,32 @@ vec4 colorFilter(vec4 acc) {
   return acc;
 }
 
-// Distance along a squircle border: x = clockwise arc length from top
+// Distance along a rounded-rect border: x = clockwise arc length from top
 // centre, y = distance inside the border, z = perimeter.
 vec3 borderPathCoord(vec2 rel, vec2 halfSize, float r) {
-  float radius = min(max(r, 0.0), min(halfSize.x, halfSize.y));
-  float n = squircleN(halfSize, max(radius, 0.001));
-  float ex = max(halfSize.x - radius, 0.0);
-  float ey = max(halfSize.y - radius, 0.0);
-  // Superellipse quarter-arcs are longer than circular ones.
-  float arc = radius * (0.5 * PI) * mix(1.0, 1.12, clamp((n - 2.0) / 4.0, 0.0, 1.0));
+  float ex = max(halfSize.x - r, 0.0);
+  float ey = max(halfSize.y - r, 0.0);
+  float arc = 0.5 * PI * r;
   float P = 4.0 * ex + 4.0 * ey + 4.0 * arc;
   float x = rel.x, y = rel.y;
   float ax = abs(x), ay = abs(y);
   if (ax > ex && ay > ey) {
     vec2 v = rel - vec2(x < 0.0 ? -ex : ex, y < 0.0 ? -ey : ey);
-    vec2 u = abs(v) / max(radius, 0.001);
-    float se = pow(pow(u.x, n) + pow(u.y, n), 1.0 / n);
-    float d = radius * (1.0 - se);
+    float d = r - length(v);
     float a, base;
-    // Map the superellipse corner onto a 0..π/2 sweep.
-    float sx = pow(clamp(u.x, 0.0, 1.0), n * 0.5);
-    float sy = pow(clamp(u.y, 0.0, 1.0), n * 0.5);
-    if (x >= 0.0 && y < 0.0) { a = atan(sx, sy); base = ex; }
-    else if (x >= 0.0) { a = atan(sy, sx); base = ex + arc + 2.0 * ey; }
-    else if (y >= 0.0) { a = atan(sx, sy); base = 3.0 * ex + 2.0 * arc + 2.0 * ey; }
-    else { a = atan(sy, sx); base = 3.0 * ex + 3.0 * arc + 4.0 * ey; }
-    return vec3(base + (arc / (0.5 * PI)) * clamp(a, 0.0, 0.5 * PI), d, P);
+    if (x >= 0.0 && y < 0.0) { a = atan(v.x, -v.y); base = ex; }
+    else if (x >= 0.0) { a = atan(v.y, v.x); base = ex + arc + 2.0 * ey; }
+    else if (y >= 0.0) { a = atan(-v.x, v.y); base = 3.0 * ex + 2.0 * arc + 2.0 * ey; }
+    else { a = atan(-v.y, -v.x); base = 3.0 * ex + 3.0 * arc + 4.0 * ey; }
+    return vec3(base + r * clamp(a, 0.0, 0.5 * PI), d, P);
   }
   bool vertBand = ax > ex ? true : (ay > ey ? false : (halfSize.x - ax) < (halfSize.y - ay));
-  float sdf = squircleSDF(rel, halfSize, radius);
   if (vertBand) {
-    if (x >= 0.0) return vec3(ex + arc + (y + ey), -sdf, P);
-    return vec3(3.0 * ex + 3.0 * arc + 2.0 * ey + (ey - y), -sdf, P);
+    if (x >= 0.0) return vec3(ex + arc + (y + ey), halfSize.x - x, P);
+    return vec3(3.0 * ex + 3.0 * arc + 2.0 * ey + (ey - y), x + halfSize.x, P);
   }
-  if (y < 0.0) return vec3(x >= 0.0 ? x : P + x, -sdf, P);
-  return vec3(ex + 2.0 * arc + 2.0 * ey + (ex - x), -sdf, P);
+  if (y < 0.0) return vec3(x >= 0.0 ? x : P + x, y + halfSize.y, P);
+  return vec3(ex + 2.0 * arc + 2.0 * ey + (ex - x), halfSize.y - y, P);
 }
 
 float stopAlpha(float t, float a0, float p1, float a1, float p2, float a2, float p3) {
@@ -98,7 +70,7 @@ float stopAlpha(float t, float a0, float p1, float a1, float p2, float a2, float
   return mix(a2, 0.0, (t - p2) / max(p3 - p2, 0.0001));
 }
 
-// geomKind: 0 = border ring, 1 = rounded-squircle fill, 2 = no mask.
+// geomKind: 0 = border ring, 1 = rounded-rect fill, 2 = no mask.
 void main() {
   vec2 position = FlutterFragCoord().xy;
   vec2 size = uA.xy;
@@ -111,9 +83,9 @@ void main() {
 
   float geom = 1.0;
   if (kind != 2) {
-    geom = 1.0 - smoothstep(-1.0, 0.0, squircleSDF(rel, center, radius));
+    geom = 1.0 - smoothstep(-1.0, 0.0, roundedRectSDF(rel, center, radius));
     if (kind != 1) {
-      float innerSDF = squircleSDF(rel, center - borderWidth, max(radius - borderWidth, 0.0));
+      float innerSDF = roundedRectSDF(rel, center - borderWidth, max(radius - borderWidth, 0.0));
       geom -= 1.0 - smoothstep(-1.0, 0.0, innerSDF);
     }
     if (geom <= 0.0) return;

@@ -581,11 +581,10 @@ class BorderBeamDemo extends StatefulWidget {
 
 class _BorderBeamDemoState extends State<BorderBeamDemo> {
   GyBorderBeamType _type = GyBorderBeamType.rotate;
-  GyBorderBeamColor _palette = GyBorderBeamColor.spectral;
+  GyBorderBeamColor _palette = GyBorderBeamColor.colorful;
   bool _active = true;
   double _glow = 1;
-  double _stroke = 1.5;
-  double _radius = 30;
+  double _radius = 20;
 
   @override
   Widget build(BuildContext context) {
@@ -595,14 +594,13 @@ class _BorderBeamDemoState extends State<BorderBeamDemo> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const _DemoLabel('Squircle glow · rotate, line, pulse'),
+            const _DemoLabel('Original beam · rotate, line, pulse'),
             const SizedBox(height: 18),
             GyBorderBeam(
               type: _type,
               colorVariant: _palette,
               active: _active,
               glowIntensity: _glow,
-              strokeWidth: _stroke,
               radius: _radius,
               width: 320,
               pulseOutside: false,
@@ -612,7 +610,7 @@ class _BorderBeamDemoState extends State<BorderBeamDemo> {
                   Text('Border beam', style: theme.typography.title),
                   const SizedBox(height: 8),
                   Text(
-                    'The beam follows the same continuous squircle as the stone surface.',
+                    'Same travelling beam, shaders, and timing as the original border_beam project.',
                     style: theme.typography.bodySmall,
                   ),
                 ],
@@ -666,17 +664,10 @@ class _BorderBeamDemoState extends State<BorderBeamDemo> {
                 children: [
                   _slider('Glow', _glow, 0.2, 1, (v) => setState(() => _glow = v)),
                   _slider(
-                    'Stroke',
-                    _stroke,
-                    1,
-                    4,
-                    (v) => setState(() => _stroke = v),
-                  ),
-                  _slider(
                     'Radius',
                     _radius,
-                    12,
-                    34,
+                    8,
+                    32,
                     (v) => setState(() => _radius = v),
                   ),
                 ],

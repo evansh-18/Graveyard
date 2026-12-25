@@ -3,3 +3,5 @@ analyzer:
     - build/**
     - web/**
     - linux/**
+    - ios/**
+    - macos/**

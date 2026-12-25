@@ -1,8 +1,4 @@
-/// Internal beam size keys matching the BorderBeamKit spec.
-///
-/// Public [GyBorderBeamType] maps onto these families:
-/// rotate → [md] (or [sm] when compact), line → [line], pulse → [pulseInner]
-/// (or [pulseOutside]).
+/// `sm`, `md` and `line` travel; the pulse types breathe in place.
 enum GyBeamSize {
   sm('sm'),
   md('md'),
@@ -16,8 +12,7 @@ enum GyBeamSize {
   bool get isPulse => this == pulseOutside || this == pulseInner;
 }
 
-/// Palette used to colour the travelling blobs.
-enum GyBeamColorVariant { spectral, colorful, mono, ocean, sunset }
+enum GyBeamColorVariant { colorful, mono, ocean, sunset }
 
 /// Dials a beam's strength up or down without replacing the effect.
 class GyBeamTuning {
