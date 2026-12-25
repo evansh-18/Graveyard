@@ -1,8 +1,10 @@
 /// Graveyard UI — a dark-first Flutter design system.
 ///
-/// Import this library for foundation tokens, [GyTheme], Relics, and Wraiths.
+/// Import this library for foundation tokens, [GyTheme], Relics, Wraiths, and
+/// Portals.
 library;
 
+export 'portals.dart';
 export 'relics.dart';
 export 'src/foundation/gy_colors.dart';
 export 'src/foundation/gy_motion.dart';

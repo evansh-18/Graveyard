@@ -2,11 +2,13 @@ import 'package:graveyard/graveyard.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'portraits.dart';
+import 'portals_gallery.dart';
 import 'wraiths_gallery.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GyBorderBeam.precache();
+  await gyPrecachePortals();
   runApp(const GraveyardGalleryApp());
 }
 
@@ -35,9 +37,11 @@ class GalleryHome extends StatefulWidget {
   State<GalleryHome> createState() => _GalleryHomeState();
 }
 
+enum _GalleryCategory { relics, wraiths, portals }
+
 class _GalleryHomeState extends State<GalleryHome> {
   int _index = 0;
-  bool _wraiths = false;
+  _GalleryCategory _category = _GalleryCategory.relics;
   String _filter = 'All';
   bool _cardSelected = true;
   String _bio = '';
@@ -73,8 +77,29 @@ class _GalleryHomeState extends State<GalleryHome> {
     ('11', 'Border Beam', 'GyBorderBeam'),
   ];
 
-  List<(String, String, String)> get _pages =>
-      _wraiths ? _wraithPages : _relicPages;
+  static const _portalPages = [
+    ('01', 'Liquid Ripple', 'GyLiquidRippleTransition'),
+    ('02', 'Circular Ink', 'GyCircularInkTransition'),
+    ('03', 'Burn Dissolve', 'GyBurnDissolveTransition'),
+    ('04', 'Pixelate Morph', 'GyPixelateMorphTransition'),
+    ('05', 'Genie', 'GyGenieTransition'),
+    ('06', 'Liquid Metaball', 'GyLiquidMetaballTransition'),
+    ('07', 'Page Curl', 'GyPageCurlTransition'),
+    ('08', 'Particle Disintegration', 'GyParticleDisintegrationTransition'),
+    ('09', 'Glass Lens Sweep', 'GyGlassLensSweepTransition'),
+    ('10', 'Shared Hero Blur', 'GySharedHeroBlurTransition'),
+  ];
+
+  List<(String, String, String)> get _pages {
+    switch (_category) {
+      case _GalleryCategory.wraiths:
+        return _wraithPages;
+      case _GalleryCategory.portals:
+        return _portalPages;
+      case _GalleryCategory.relics:
+        return _relicPages;
+    }
+  }
 
   @override
   void dispose() {
@@ -143,18 +168,27 @@ class _GalleryHomeState extends State<GalleryHome> {
                     const Spacer(),
                     GyChip(
                       label: 'Relics',
-                      selected: !_wraiths,
+                      selected: _category == _GalleryCategory.relics,
                       onSelected: (_) => setState(() {
-                        _wraiths = false;
+                        _category = _GalleryCategory.relics;
                         _index = 0;
                       }),
                     ),
                     const SizedBox(width: 8),
                     GyChip(
                       label: 'Wraiths',
-                      selected: _wraiths,
+                      selected: _category == _GalleryCategory.wraiths,
                       onSelected: (_) => setState(() {
-                        _wraiths = true;
+                        _category = _GalleryCategory.wraiths;
+                        _index = 0;
+                      }),
+                    ),
+                    const SizedBox(width: 8),
+                    GyChip(
+                      label: 'Portals',
+                      selected: _category == _GalleryCategory.portals,
+                      onSelected: (_) => setState(() {
+                        _category = _GalleryCategory.portals;
                         _index = 0;
                       }),
                     ),
@@ -233,8 +267,11 @@ class _GalleryHomeState extends State<GalleryHome> {
   }
 
   Widget _buildPage() {
-    if (_wraiths) {
+    if (_category == _GalleryCategory.wraiths) {
       return WraithsGalleryPage(index: _index);
+    }
+    if (_category == _GalleryCategory.portals) {
+      return PortalsGalleryPage(index: _index);
     }
     switch (_index) {
       case 0:

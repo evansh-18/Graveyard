@@ -1,6 +1,6 @@
 name: graveyard
-description: Graveyard UI — a dark-first Flutter design system with continuous iPhone-style squircles. Relics are static components; Wraiths are spring-driven motion.
-version: 0.2.0
+description: Graveyard UI — a dark-first Flutter design system with continuous iPhone-style squircles. Relics are static components; Wraiths are spring-driven motion; Portals are shader transitions.
+version: 0.3.0
 homepage: https://github.com/evansh-18/Graveyard
 repository: https://github.com/evansh-18/Graveyard
 issue_tracker: https://github.com/evansh-18/Graveyard/issues
@@ -26,3 +26,13 @@ flutter:
   shaders:
     - shaders/beam_rotate.frag
     - shaders/beam_blob.frag
+    - shaders/portal_liquid_ripple.frag
+    - shaders/portal_circular_ink.frag
+    - shaders/portal_burn_dissolve.frag
+    - shaders/portal_pixelate_morph.frag
+    - shaders/portal_genie.frag
+    - shaders/portal_liquid_metaball.frag
+    - shaders/portal_page_curl.frag
+    - shaders/portal_particle_disintegration.frag
+    - shaders/portal_glass_lens_sweep.frag
+    - shaders/portal_shared_hero_blur.frag

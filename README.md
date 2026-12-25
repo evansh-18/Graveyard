@@ -2,7 +2,7 @@
 
 Dark-first Flutter design system with continuous iPhone-style squircles.
 
-**Relics** are the static interface components. **Wraiths** are the spring-driven animated counterparts. Both share the Graveyard visual identity — canvas `#0B0C0F`, spectral violet `#8B7CFF`, and true superellipse corners via `RoundedSuperellipseBorder`.
+**Relics** are the static interface components. **Wraiths** are the spring-driven animated counterparts. **Portals** are the shader-and-morph screen transitions. All three share the Graveyard visual identity — canvas `#0B0C0F`, spectral violet `#8B7CFF`, and true superellipse corners via `RoundedSuperellipseBorder`.
 
 ## Relics
 
@@ -34,6 +34,23 @@ Dark-first Flutter design system with continuous iPhone-style squircles.
 | `GyStaggeredList` | Cascading spring slide and fade |
 | `GySkeleton` | Shimmer placeholder plus `GyDotsLoader`, `GyPulseLoader`, `GyRingLoader` |
 | `GyBorderBeam` | Rotate, line, and pulse glowing border beams |
+
+## Portals
+
+| Transition | Role |
+| --- | --- |
+| `GyLiquidRippleTransition` | Water ripple from a tap origin with wave-crest refraction |
+| `GyCircularInkTransition` | Growing circle with a wobbly organic ink edge |
+| `GyBurnDissolveTransition` | Procedural burn with a spectral ember edge |
+| `GyPixelateMorphTransition` | Quantize, swap at peak pixelation, then sharpen |
+| `GyGenieTransition` | macOS-style squeeze into a target icon or button rect |
+| `GyLiquidMetaballTransition` | Gooey pill-to-squircle morph |
+| `GyPageCurlTransition` | Paper curl with shading, highlight, and cast shadow |
+| `GyParticleDisintegrationTransition` | Fracture into drifting dust |
+| `GyGlassLensSweepTransition` | Frosted chromatic glass band that sweeps and swaps |
+| `GySharedHeroBlurTransition` | Squircle card grows into the detail page while the background blurs |
+
+Use `GyPortalRoute` for drop-in screen transitions and `GyPortalSwitcher` for inline views, cards, tabs, or sheets.
 
 ## Install
 
@@ -73,7 +90,7 @@ void main() {
 }
 ```
 
-Import `package:graveyard/relics.dart` or `package:graveyard/wraiths.dart` if you only want one category.
+Import `package:graveyard/relics.dart`, `package:graveyard/wraiths.dart`, or `package:graveyard/portals.dart` if you only want one category.
 
 ## Wraiths usage
 
@@ -125,6 +142,34 @@ Wraiths default to `GySprings.snappy`, `bouncy`, `gentle`, or `stiff`. Pass a cu
 
 `GyBorderBeam` uses the same shaders, spec, layer math, and painter as the original `border_beam` project. Call `GyBorderBeam.precache()` before `runApp`. See `LICENSE_THIRD_PARTY` for the BorderBeamKit MIT notice.
 
+## Portals usage
+
+```dart
+Navigator.of(context).push(
+  GyPortalRoute.liquidRipple(
+    origin: tapOffset,
+    builder: (_) => const DetailPage(),
+  ),
+);
+
+GyPortalSwitcher(
+  kind: GyPortalKind.circularInk,
+  origin: Alignment.topLeft,
+  child: KeyedSubtree(
+    key: ValueKey(tab),
+    child: TabView(tab: tab),
+  ),
+);
+
+GySharedHeroBlurTransition(
+  animation: animation,
+  origin: cardRect,
+  child: const DetailPage(),
+);
+```
+
+Portals default to Graveyard spring curves and `GyTheme` colours. `origin` accepts `Alignment`, `Offset`, `Rect`, or `GyPortalOrigin`. Call `gyPrecachePortals()` before the first transition when possible. Fragment shaders load from `packages/graveyard/shaders/portal_*.frag` and fall back to canvas clips when shaders or snapshots are unavailable. When `MediaQuery.disableAnimationsOf(context)` is true, every portal cross-fades.
+
 ## Foundation
 
 `GyTheme` / `GyThemeData` expose token classes for color, spacing, radii, typography, motion, and springs. Relics and Wraiths read those tokens, so a host app can restyle the kit from one place.
@@ -136,15 +181,16 @@ cd example
 flutter run
 ```
 
-The gallery walks through every Relics and Wraiths component and variant.
+The gallery walks through every Relics, Wraiths, and Portals component and variant.
 
 ## Roadmap
 
 1. **Relics** — static components
-2. **Wraiths** — spring motion, press, counters, toasts, loaders, and border beams (this release)
-3. Overlays — sheets, dialogs, and menus
-4. Navigation — bars, rails, and tabs
-5. Data display — tables, stats, and charts
+2. **Wraiths** — spring motion, press, counters, toasts, loaders, and border beams
+3. **Portals** — shader-and-morph screen transitions (this release)
+4. Overlays — sheets, dialogs, and menus
+5. Navigation — bars, rails, and tabs
+6. Data display — tables, stats, and charts
 
 ## License
 
