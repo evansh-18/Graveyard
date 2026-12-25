@@ -89,8 +89,7 @@ class GyCard extends StatelessWidget {
               child: header,
             ),
           ),
-        if (body != null)
-          height == null ? body : Expanded(child: body),
+        if (body != null) height == null ? body : Expanded(child: body),
         if (footer != null)
           DecoratedBox(
             decoration: BoxDecoration(

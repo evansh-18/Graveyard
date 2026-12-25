@@ -11,16 +11,14 @@ void main() {
       gyHarness(
         GyPressable(
           onTap: () => taps++,
-          child: const SizedBox(
-            width: 80,
-            height: 40,
-            child: Text('Press me'),
-          ),
+          child: const SizedBox(width: 80, height: 40, child: Text('Press me')),
         ),
       ),
     );
 
-    final gesture = await tester.startGesture(tester.getCenter(find.text('Press me')));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('Press me')),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
     final pressed = tester.widget<Transform>(
@@ -52,17 +50,18 @@ void main() {
     expect(taps, 0);
   });
 
-  testWidgets('skips scale animation when reduced motion is on', (tester) async {
+  testWidgets('skips scale animation when reduced motion is on', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       gyHarness(
-        GyPressable(
-          onTap: () {},
-          child: const Text('Still'),
-        ),
+        GyPressable(onTap: () {}, child: const Text('Still')),
         disableAnimations: true,
       ),
     );
-    final gesture = await tester.startGesture(tester.getCenter(find.text('Still')));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('Still')),
+    );
     await tester.pump();
     final pressed = tester.widget<Transform>(
       find.descendant(

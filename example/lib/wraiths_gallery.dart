@@ -638,7 +638,8 @@ class _BorderBeamDemoState extends State<BorderBeamDemo> {
               children: [
                 for (final palette in GyBorderBeamColor.values)
                   GyChip(
-                    label: palette.name[0].toUpperCase() +
+                    label:
+                        palette.name[0].toUpperCase() +
                         palette.name.substring(1),
                     selected: _palette == palette,
                     onSelected: (_) => setState(() => _palette = palette),
@@ -662,7 +663,13 @@ class _BorderBeamDemoState extends State<BorderBeamDemo> {
               width: 320,
               child: Column(
                 children: [
-                  _slider('Glow', _glow, 0.2, 1, (v) => setState(() => _glow = v)),
+                  _slider(
+                    'Glow',
+                    _glow,
+                    0.2,
+                    1,
+                    (v) => setState(() => _glow = v),
+                  ),
                   _slider(
                     'Radius',
                     _radius,
@@ -690,12 +697,7 @@ class _BorderBeamDemoState extends State<BorderBeamDemo> {
       children: [
         SizedBox(width: 64, child: Text(label)),
         Expanded(
-          child: Slider(
-            value: value,
-            min: min,
-            max: max,
-            onChanged: onChanged,
-          ),
+          child: Slider(value: value, min: min, max: max, onChanged: onChanged),
         ),
       ],
     );

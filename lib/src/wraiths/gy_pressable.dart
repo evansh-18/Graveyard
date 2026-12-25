@@ -63,7 +63,8 @@ class _GyPressableState extends State<GyPressable>
   bool _pressed = false;
   bool _reduceMotion = false;
 
-  bool get _interactive => widget.enabled && (widget.onTap != null || widget.onLongPress != null);
+  bool get _interactive =>
+      widget.enabled && (widget.onTap != null || widget.onLongPress != null);
 
   @override
   void initState() {
@@ -105,10 +106,7 @@ class _GyPressableState extends State<GyPressable>
       return;
     }
     _driver.spring = widget.spring;
-    _driver.animateTo(
-      _targetScale,
-      reduceMotion: _reduceMotion,
-    );
+    _driver.animateTo(_targetScale, reduceMotion: _reduceMotion);
   }
 
   @override
@@ -205,10 +203,7 @@ class _GyPressableState extends State<GyPressable>
               : null,
           onTap: _interactive ? _handleTap : null,
           onLongPress: _interactive ? widget.onLongPress : null,
-          child: Transform.scale(
-            scale: scale,
-            child: child,
-          ),
+          child: Transform.scale(scale: scale, child: child),
         ),
       ),
     );

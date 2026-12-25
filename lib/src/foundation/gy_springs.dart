@@ -115,8 +115,8 @@ class GySpringDriver {
     double initialValue = 0,
     bool unbounded = true,
   }) : controller = unbounded
-            ? AnimationController.unbounded(vsync: vsync, value: initialValue)
-            : AnimationController(vsync: vsync, value: initialValue);
+           ? AnimationController.unbounded(vsync: vsync, value: initialValue)
+           : AnimationController(vsync: vsync, value: initialValue);
 
   /// Underlying controller. Listen to this from widgets.
   final AnimationController controller;

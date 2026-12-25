@@ -14,16 +14,13 @@ void main() {
     );
   });
 
-  testWidgets('rolls from the start value to the target on mount',
-      (tester) async {
+  testWidgets('rolls from the start value to the target on mount', (
+    tester,
+  ) async {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(
       gyHarness(
-        const GyAnimatedCounter(
-          value: 1280,
-          prefix: r'$',
-          suffix: ' XP',
-        ),
+        const GyAnimatedCounter(value: 1280, prefix: r'$', suffix: ' XP'),
       ),
     );
     await tester.pump();
@@ -53,14 +50,12 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('jumps to the end value when animations are disabled',
-      (tester) async {
+  testWidgets('jumps to the end value when animations are disabled', (
+    tester,
+  ) async {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(
-      gyHarness(
-        const GyAnimatedCounter(value: 99),
-        disableAnimations: true,
-      ),
+      gyHarness(const GyAnimatedCounter(value: 99), disableAnimations: true),
     );
     await tester.pump();
     expect(find.bySemanticsLabel('99'), findsOneWidget);

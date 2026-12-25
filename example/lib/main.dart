@@ -98,10 +98,7 @@ class _GalleryHomeState extends State<GalleryHome> {
           gradient: RadialGradient(
             center: const Alignment(0.7, -1.1),
             radius: 1.1,
-            colors: [
-              colors.accent.withValues(alpha: 0.07),
-              colors.canvas,
-            ],
+            colors: [colors.accent.withValues(alpha: 0.07), colors.canvas],
           ),
         ),
         child: SafeArea(
@@ -295,13 +292,7 @@ class _SquirclePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = GyTheme.of(context);
     Widget tile(Widget child, String label, GySquircleContainer box) {
-      return Column(
-        children: [
-          box,
-          const SizedBox(height: 12),
-          _Label(label),
-        ],
-      );
+      return Column(children: [box, const SizedBox(height: 12), _Label(label)]);
     }
 
     Widget caption(String title, String subtitle) {
@@ -389,7 +380,11 @@ class _SquirclePage extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 22),
                   child: Row(
                     children: [
-                      Icon(Icons.bolt, color: theme.colors.accentLight, size: 20),
+                      Icon(
+                        Icons.bolt,
+                        color: theme.colors.accentLight,
+                        size: 20,
+                      ),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
@@ -422,7 +417,10 @@ class _SquirclePage extends StatelessWidget {
                 color: theme.colors.accentTint,
                 border: BorderSide(color: theme.colors.accentBorder),
                 alignment: Alignment.center,
-                child: Icon(Icons.favorite_border, color: theme.colors.accentLight),
+                child: Icon(
+                  Icons.favorite_border,
+                  color: theme.colors.accentLight,
+                ),
               ),
               GySquircleContainer(
                 width: 120,
@@ -460,11 +458,7 @@ class _ButtonPage extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget cell(Widget child, String label) {
       return Column(
-        children: [
-          child,
-          const SizedBox(height: 12),
-          _Label(label),
-        ],
+        children: [child, const SizedBox(height: 12), _Label(label)],
       );
     }
 
@@ -478,7 +472,10 @@ class _ButtonPage extends StatelessWidget {
               spacing: 18,
               runSpacing: 18,
               children: [
-                cell(GyButton(label: 'Get started', onPressed: () {}), 'filled'),
+                cell(
+                  GyButton(label: 'Get started', onPressed: () {}),
+                  'filled',
+                ),
                 cell(
                   GyButton(
                     label: 'Save draft',
@@ -504,10 +501,7 @@ class _ButtonPage extends StatelessWidget {
                   'text',
                 ),
                 cell(const GyButton(label: 'Unavailable'), 'disabled'),
-                cell(
-                  const GyButton(label: 'Saving', loading: true),
-                  'loading',
-                ),
+                cell(const GyButton(label: 'Saving', loading: true), 'loading'),
               ],
             ),
             const SizedBox(height: 40),
@@ -606,11 +600,7 @@ class _IconButtonPage extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget cell(Widget child, String label) {
       return Column(
-        children: [
-          child,
-          const SizedBox(height: 10),
-          _Label(label),
-        ],
+        children: [child, const SizedBox(height: 10), _Label(label)],
       );
     }
 
@@ -859,7 +849,10 @@ class _CardPage extends StatelessWidget {
                         color: colors.accentTint,
                         border: BorderSide.none,
                         alignment: Alignment.center,
-                        child: Icon(Icons.dark_mode_outlined, color: colors.accentLight),
+                        child: Icon(
+                          Icons.dark_mode_outlined,
+                          color: colors.accentLight,
+                        ),
                       ),
                       const SizedBox(height: 18),
                       Text('Standard card', style: theme.typography.title),
@@ -903,12 +896,22 @@ class _CardPage extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Night shift', style: theme.typography.titleSmall),
-                            Text('Header · with avatar', style: theme.typography.helper),
+                            Text(
+                              'Night shift',
+                              style: theme.typography.titleSmall,
+                            ),
+                            Text(
+                              'Header · with avatar',
+                              style: theme.typography.helper,
+                            ),
                           ],
                         ),
                       ),
-                      Icon(Icons.more_horiz, color: colors.textSecondary, size: 18),
+                      Icon(
+                        Icons.more_horiz,
+                        color: colors.textSecondary,
+                        size: 18,
+                      ),
                     ],
                   ),
                   footer: Row(
@@ -945,13 +948,17 @@ class _CardPage extends StatelessWidget {
                             for (final h in [34, 52, 40, 70, 58, 84, 64])
                               Expanded(
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 3,
+                                  ),
                                   child: Container(
                                     height: h.toDouble(),
                                     decoration: BoxDecoration(
                                       color: h == 84
                                           ? colors.accent
-                                          : colors.accent.withValues(alpha: 0.35),
+                                          : colors.accent.withValues(
+                                              alpha: 0.35,
+                                            ),
                                       borderRadius: const BorderRadius.vertical(
                                         top: Radius.circular(4),
                                         bottom: Radius.circular(2),
@@ -1001,7 +1008,10 @@ class _CardPage extends StatelessWidget {
                           ),
                           const Spacer(),
                           if (selected)
-                            const GyBadge.status('Selected', tone: GyTone.success),
+                            const GyBadge.status(
+                              'Selected',
+                              tone: GyTone.success,
+                            ),
                         ],
                       ),
                       const SizedBox(height: 18),
@@ -1024,7 +1034,11 @@ class _CardPage extends StatelessWidget {
                             ),
                           ),
                           const Spacer(),
-                          Icon(Icons.arrow_forward, color: colors.accentLight, size: 17),
+                          Icon(
+                            Icons.arrow_forward,
+                            color: colors.accentLight,
+                            size: 17,
+                          ),
                         ],
                       ),
                     ],
@@ -1063,11 +1077,7 @@ class _TextFieldPage extends StatelessWidget {
     Widget wrap(Widget child, String label) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          child,
-          const SizedBox(height: 10),
-          _Label(label),
-        ],
+        children: [child, const SizedBox(height: 10), _Label(label)],
       );
     }
 
@@ -1168,11 +1178,7 @@ class _BadgePage extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget cell(Widget child, String label) {
       return Column(
-        children: [
-          child,
-          const SizedBox(height: 12),
-          _Label(label),
-        ],
+        children: [child, const SizedBox(height: 12), _Label(label)],
       );
     }
 
@@ -1339,21 +1345,12 @@ class _AvatarPage extends StatelessWidget {
       required Widget art,
       GyAvatarStatus? status,
     }) {
-      return GyAvatar(
-        size: size,
-        shape: shape,
-        status: status,
-        child: art,
-      );
+      return GyAvatar(size: size, shape: shape, status: status, child: art);
     }
 
     Widget cell(Widget child, String label) {
       return Column(
-        children: [
-          child,
-          const SizedBox(height: 10),
-          _Label(label),
-        ],
+        children: [child, const SizedBox(height: 10), _Label(label)],
       );
     }
 
@@ -1383,7 +1380,10 @@ class _AvatarPage extends StatelessWidget {
                     children: [
                       for (final item in sizes) ...[
                         cell(
-                          portrait(size: item.$1, art: const GyPortrait.violet()),
+                          portrait(
+                            size: item.$1,
+                            art: const GyPortrait.violet(),
+                          ),
                           item.$2,
                         ),
                         const SizedBox(width: 18),
@@ -1531,10 +1531,7 @@ class _AvatarPage extends StatelessWidget {
 }
 
 class _ChipPage extends StatelessWidget {
-  const _ChipPage({
-    required this.filter,
-    required this.onFilter,
-  });
+  const _ChipPage({required this.filter, required this.onFilter});
 
   final String filter;
   final ValueChanged<String> onFilter;
@@ -1543,11 +1540,7 @@ class _ChipPage extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget cell(Widget child, String label) {
       return Column(
-        children: [
-          child,
-          const SizedBox(height: 12),
-          _Label(label),
-        ],
+        children: [child, const SizedBox(height: 12), _Label(label)],
       );
     }
 
@@ -1621,7 +1614,11 @@ class _ChipPage extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.filter_list, size: 17, color: GyTheme.of(context).colors.textSecondary),
+                Icon(
+                  Icons.filter_list,
+                  size: 17,
+                  color: GyTheme.of(context).colors.textSecondary,
+                ),
                 const SizedBox(width: 10),
                 GyChip(
                   label: 'All',
@@ -1718,47 +1715,71 @@ class _DividerPage extends StatelessWidget {
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: GySquircleContainer(
-                height: 44,
-                radius: 18,
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(text: '128', style: theme.typography.titleSmall),
-                          TextSpan(text: ' posts', style: theme.typography.helper),
-                        ],
+                  height: 44,
+                  radius: 18,
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '128',
+                              style: theme.typography.titleSmall,
+                            ),
+                            TextSpan(
+                              text: ' posts',
+                              style: theme.typography.helper,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                      child: GyDivider.vertical(),
-                    ),
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(text: '4.2k', style: theme.typography.titleSmall),
-                          TextSpan(text: ' followers', style: theme.typography.helper),
-                        ],
+                      const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 12,
+                        ),
+                        child: GyDivider.vertical(),
                       ),
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                      child: GyDivider.vertical(),
-                    ),
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(text: '312', style: theme.typography.titleSmall),
-                          TextSpan(text: ' following', style: theme.typography.helper),
-                        ],
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '4.2k',
+                              style: theme.typography.titleSmall,
+                            ),
+                            TextSpan(
+                              text: ' followers',
+                              style: theme.typography.helper,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                      const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 12,
+                        ),
+                        child: GyDivider.vertical(),
+                      ),
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '312',
+                              style: theme.typography.titleSmall,
+                            ),
+                            TextSpan(
+                              text: ' following',
+                              style: theme.typography.helper,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
               ),
               const SizedBox(height: 16),
               Row(
@@ -1836,10 +1857,7 @@ class _ListTilePage extends StatelessWidget {
                       subtitle: 'Lead · Backend and mobile',
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: [
-                          GyBadge.count(3),
-                          Icon(Icons.chevron_right),
-                        ],
+                        children: [GyBadge.count(3), Icon(Icons.chevron_right)],
                       ),
                     ),
                     GyListTile(
@@ -1858,10 +1876,7 @@ class _ListTilePage extends StatelessWidget {
                       subtitle: 'Design · squircle avatar',
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text('2:14 PM'),
-                          Icon(Icons.chevron_right),
-                        ],
+                        children: [Text('2:14 PM'), Icon(Icons.chevron_right)],
                       ),
                     ),
                     GyListTile(
@@ -1889,10 +1904,7 @@ class _ListTilePage extends StatelessWidget {
                       title: 'Notifications',
                       trailing: const Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text('On'),
-                          Icon(Icons.chevron_right),
-                        ],
+                        children: [Text('On'), Icon(Icons.chevron_right)],
                       ),
                       onTap: () {},
                     ),
@@ -1913,10 +1925,7 @@ class _ListTilePage extends StatelessWidget {
                       title: 'Appearance',
                       trailing: const Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text('Dark'),
-                          Icon(Icons.chevron_right),
-                        ],
+                        children: [Text('Dark'), Icon(Icons.chevron_right)],
                       ),
                       onTap: () {},
                     ),
@@ -1926,10 +1935,7 @@ class _ListTilePage extends StatelessWidget {
                       title: 'Storage',
                       trailing: const Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text('12.4 GB'),
-                          Icon(Icons.chevron_right),
-                        ],
+                        children: [Text('12.4 GB'), Icon(Icons.chevron_right)],
                       ),
                       onTap: () {},
                     ),

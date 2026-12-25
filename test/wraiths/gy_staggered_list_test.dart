@@ -5,18 +5,16 @@ import 'package:material_ui/material_ui.dart';
 import 'harness.dart';
 
 void main() {
-  testWidgets('staggers children in with spring slide and fade', (tester) async {
+  testWidgets('staggers children in with spring slide and fade', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       gyHarness(
         const SizedBox(
           width: 240,
           child: GyStaggeredList(
             staggerDelay: Duration(milliseconds: 40),
-            children: [
-              Text('One'),
-              Text('Two'),
-              Text('Three'),
-            ],
+            children: [Text('One'), Text('Two'), Text('Three')],
           ),
         ),
       ),
@@ -32,7 +30,9 @@ void main() {
     await tester.pumpAndSettle();
 
     final settled = tester.widget<Opacity>(
-      find.ancestor(of: find.text('Three'), matching: find.byType(Opacity)).first,
+      find
+          .ancestor(of: find.text('Three'), matching: find.byType(Opacity))
+          .first,
     );
     expect(settled.opacity, closeTo(1, 0.001));
   });
@@ -64,7 +64,9 @@ void main() {
     await tester.tap(find.text('Replay'));
     await tester.pump();
     final fading = tester.widget<Opacity>(
-      find.ancestor(of: find.text('Alpha'), matching: find.byType(Opacity)).first,
+      find
+          .ancestor(of: find.text('Alpha'), matching: find.byType(Opacity))
+          .first,
     );
     expect(fading.opacity, lessThan(1));
     await tester.pumpAndSettle();
@@ -73,9 +75,7 @@ void main() {
   testWidgets('reduced motion shows children immediately', (tester) async {
     await tester.pumpWidget(
       gyHarness(
-        const GyStaggeredList(
-          children: [Text('Now'), Text('Here')],
-        ),
+        const GyStaggeredList(children: [Text('Now'), Text('Here')]),
         disableAnimations: true,
       ),
     );

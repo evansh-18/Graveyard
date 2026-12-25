@@ -124,11 +124,7 @@ class _GySkeletonState extends State<GySkeleton> with TickerProviderStateMixin {
                 gradient: LinearGradient(
                   begin: Alignment(-1.2 + 2.4 * t, 0),
                   end: Alignment(-0.2 + 2.4 * t, 0),
-                  colors: [
-                    colors.raised,
-                    colors.neutral,
-                    colors.raised,
-                  ],
+                  colors: [colors.raised, colors.neutral, colors.raised],
                 ),
               ),
             );
@@ -144,15 +140,8 @@ class _GySkeletonState extends State<GySkeleton> with TickerProviderStateMixin {
     return Stack(
       alignment: Alignment.centerLeft,
       children: [
-        Opacity(
-          opacity: reveal,
-          child: widget.child,
-        ),
-        if (reveal < 0.999)
-          Opacity(
-            opacity: 1 - reveal,
-            child: placeholder,
-          ),
+        Opacity(opacity: reveal, child: widget.child),
+        if (reveal < 0.999) Opacity(opacity: 1 - reveal, child: placeholder),
       ],
     );
   }
@@ -247,11 +236,7 @@ class _GyDotsLoaderState extends State<GyDotsLoader>
 }
 
 class _Dot extends StatelessWidget {
-  const _Dot({
-    required this.size,
-    required this.color,
-    required this.t,
-  });
+  const _Dot({required this.size, required this.color, required this.t});
 
   final double size;
   final Color color;
@@ -267,10 +252,7 @@ class _Dot extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
       ),
     );
@@ -361,10 +343,7 @@ class _GyPulseLoaderState extends State<GyPulseLoader>
               Container(
                 width: widget.size * 0.38,
                 height: widget.size * 0.38,
-                decoration: BoxDecoration(
-                  color: color,
-                  shape: BoxShape.circle,
-                ),
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
               ),
             ],
           ),

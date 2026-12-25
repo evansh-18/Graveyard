@@ -27,11 +27,11 @@ class GyDivider extends StatelessWidget {
     this.indent = 0,
     this.endIndent = 0,
     this.color,
-  })  : axis = Axis.vertical,
-        label = null,
-        icon = null,
-        labelAlign = GyDividerLabelAlign.center,
-        labelColor = null;
+  }) : axis = Axis.vertical,
+       label = null,
+       icon = null,
+       labelAlign = GyDividerLabelAlign.center,
+       labelColor = null;
 
   final Axis axis;
   final String? label;

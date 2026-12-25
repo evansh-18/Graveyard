@@ -70,11 +70,8 @@ class _GyAnimatedCounterState extends State<GyAnimatedCounter>
         ? widget.from.toDouble()
         : widget.value.toDouble();
     _to = widget.value.toDouble();
-    _driver = GySpringDriver(
-      vsync: this,
-      spring: widget.spring,
-      initialValue: 0,
-    )..controller.addListener(_tick);
+    _driver = GySpringDriver(vsync: this, spring: widget.spring)
+      ..controller.addListener(_tick);
   }
 
   @override

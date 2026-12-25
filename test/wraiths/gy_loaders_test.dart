@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'harness.dart';
 
 void main() {
-  testWidgets('skeleton shimmers then cross-fades into content', (tester) async {
+  testWidgets('skeleton shimmers then cross-fades into content', (
+    tester,
+  ) async {
     var loading = true;
     await tester.pumpWidget(
       gyHarness(

@@ -16,6 +16,7 @@ enum GyBeamColorVariant { colorful, mono, ocean, sunset }
 
 /// Dials a beam's strength up or down without replacing the effect.
 class GyBeamTuning {
+  /// Creates a tuning set. Defaults leave the original beam unchanged.
   const GyBeamTuning({
     this.glowBoost = 1,
     this.strokeOpacity = 1,
@@ -28,9 +29,33 @@ class GyBeamTuning {
     this.innerSizeScale = 1,
   });
 
-  final double glowBoost, strokeOpacity, innerOpacity, bloomOpacity;
-  final double? coreBlur, bloomBlur, glowBrightness, glowSaturate;
+  /// Multiplier applied to pulse-outside glow scale.
+  final double glowBoost;
+
+  /// Multiplier applied to the stroke layer opacity.
+  final double strokeOpacity;
+
+  /// Multiplier applied to the inner glow opacity.
+  final double innerOpacity;
+
+  /// Multiplier applied to the bloom layer opacity.
+  final double bloomOpacity;
+
+  /// Optional override for the pulse-outside core blur radius.
+  final double? coreBlur;
+
+  /// Optional override for the bloom blur radius.
+  final double? bloomBlur;
+
+  /// Optional brightness used by the pulse-outside glow filter.
+  final double? glowBrightness;
+
+  /// Optional saturation used by the pulse-outside glow filter.
+  final double? glowSaturate;
+
+  /// Scale applied to pulse-inner blob sizes.
   final double innerSizeScale;
 
+  /// Tuning that leaves the original beam unchanged.
   static const none = GyBeamTuning();
 }

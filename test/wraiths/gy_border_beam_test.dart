@@ -22,11 +22,7 @@ void main() {
   testWidgets('rotate beam wraps the child', (tester) async {
     await pumpBeam(
       tester,
-      const GyBorderBeam(
-        width: 220,
-        height: 120,
-        child: Text('Rotate'),
-      ),
+      const GyBorderBeam(width: 220, height: 120, child: Text('Rotate')),
     );
     expect(find.text('Rotate'), findsOneWidget);
     expect(find.byType(GyBorderBeam), findsOneWidget);
@@ -88,11 +84,7 @@ void main() {
   testWidgets('reduced motion keeps a still beam outline', (tester) async {
     await pumpBeam(
       tester,
-      const GyBorderBeam(
-        width: 180,
-        height: 96,
-        child: Text('Still'),
-      ),
+      const GyBorderBeam(width: 180, height: 96, child: Text('Still')),
       disableAnimations: true,
     );
     await tester.pump(const Duration(milliseconds: 700));

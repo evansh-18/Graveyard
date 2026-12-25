@@ -132,9 +132,9 @@ class _GyAnimatedButtonState extends State<GyAnimatedButton>
     super.initState();
     _press = GySpringDriver(vsync: this, spring: widget.spring, initialValue: 1)
       ..controller.addListener(_tick);
-    _shake = GySpringDriver(vsync: this, spring: GySprings.bouncy, initialValue: 0)
+    _shake = GySpringDriver(vsync: this, spring: GySprings.bouncy)
       ..controller.addListener(_tick);
-    _morph = GySpringDriver(vsync: this, spring: widget.spring, initialValue: 1)
+    _morph = GySpringDriver(vsync: this, spring: widget.spring)
       ..controller.addListener(_tick);
   }
 
@@ -240,10 +240,14 @@ class _GyAnimatedButtonState extends State<GyAnimatedButton>
     }
 
     final shape = gySquircleBorder(radius: _radius, side: side);
-    final textStyle = theme.typography.button(_fontSize).copyWith(color: foreground);
+    final textStyle = theme.typography
+        .button(_fontSize)
+        .copyWith(color: foreground);
     final morph = _morph.value.clamp(0.0, 1.0);
     final shakeX = state == GyAnimatedButtonState.error
-        ? math.sin(_shake.value * math.pi * 6) * (1 - _shake.value.clamp(0.0, 1.0)) * 8
+        ? math.sin(_shake.value * math.pi * 6) *
+              (1 - _shake.value.clamp(0.0, 1.0)) *
+              8
         : 0.0;
 
     final label = switch (state) {
@@ -304,18 +308,11 @@ class _GyAnimatedButtonState extends State<GyAnimatedButton>
           : const Duration(milliseconds: 180),
       height: _height,
       padding: EdgeInsets.symmetric(horizontal: _paddingX),
-      decoration: ShapeDecoration(
-        color: fill,
-        shape: shape,
-        shadows: shadows,
-      ),
+      decoration: ShapeDecoration(color: fill, shape: shape, shadows: shadows),
       child: Center(
         child: Opacity(
           opacity: 0.4 + 0.6 * morph,
-          child: Transform.scale(
-            scale: 0.96 + 0.04 * morph,
-            child: content,
-          ),
+          child: Transform.scale(scale: 0.96 + 0.04 * morph, child: content),
         ),
       ),
     );
@@ -335,29 +332,22 @@ class _GyAnimatedButtonState extends State<GyAnimatedButton>
         child: GestureDetector(
           onTapDown: _interactive
               ? (_) => _press.animateTo(
-                    0.96,
-                    reduceMotion: gyReduceMotionOf(context),
-                  )
+                  0.96,
+                  reduceMotion: gyReduceMotionOf(context),
+                )
               : null,
           onTapUp: _interactive
-              ? (_) => _press.animateTo(
-                    1,
-                    reduceMotion: gyReduceMotionOf(context),
-                  )
+              ? (_) =>
+                    _press.animateTo(1, reduceMotion: gyReduceMotionOf(context))
               : null,
           onTapCancel: _interactive
-              ? () => _press.animateTo(
-                    1,
-                    reduceMotion: gyReduceMotionOf(context),
-                  )
+              ? () =>
+                    _press.animateTo(1, reduceMotion: gyReduceMotionOf(context))
               : null,
           onTap: _interactive ? _handleTap : null,
           child: Transform.translate(
             offset: Offset(shakeX, 0),
-            child: Transform.scale(
-              scale: _press.value,
-              child: button,
-            ),
+            child: Transform.scale(scale: _press.value, child: button),
           ),
         ),
       ),

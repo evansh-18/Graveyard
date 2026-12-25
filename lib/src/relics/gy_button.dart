@@ -172,11 +172,7 @@ class GyButton extends StatelessWidget {
       curve: GyMotion.standard,
       height: _height,
       padding: EdgeInsets.symmetric(horizontal: _paddingX),
-      decoration: ShapeDecoration(
-        color: fill,
-        shape: shape,
-        shadows: shadows,
-      ),
+      decoration: ShapeDecoration(color: fill, shape: shape, shadows: shadows),
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -212,8 +208,9 @@ class GyButton extends StatelessWidget {
         child: InkWell(
           customBorder: gySquircleBorder(radius: _radius),
           onTap: _interactive ? onPressed : null,
-          mouseCursor:
-              _interactive ? SystemMouseCursors.click : SystemMouseCursors.basic,
+          mouseCursor: _interactive
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.basic,
           child: button,
         ),
       ),

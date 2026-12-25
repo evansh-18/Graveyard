@@ -132,7 +132,9 @@ class _GyTextFieldState extends State<GyTextField> {
     final theme = GyTheme.of(context);
     final colors = theme.colors;
     final type = theme.typography;
-    final radius = widget.shape == GyTextFieldShape.pill ? 23.0 : GyRadii.textField;
+    final radius = widget.shape == GyTextFieldShape.pill
+        ? 23.0
+        : GyRadii.textField;
 
     final Color labelColor;
     final Color borderColor;
@@ -141,15 +143,11 @@ class _GyTextFieldState extends State<GyTextField> {
     if (_hasError) {
       labelColor = colors.error;
       borderColor = colors.error;
-      ring = [
-        BoxShadow(color: colors.errorRing, spreadRadius: 3),
-      ];
+      ring = [BoxShadow(color: colors.errorRing, spreadRadius: 3)];
     } else if (_focused) {
       labelColor = colors.accentLight;
       borderColor = colors.accent;
-      ring = [
-        BoxShadow(color: colors.focusRing, spreadRadius: 3),
-      ];
+      ring = [BoxShadow(color: colors.focusRing, spreadRadius: 3)];
     } else {
       labelColor = colors.textSecondary;
       borderColor = colors.hairlineStrong;
@@ -159,8 +157,8 @@ class _GyTextFieldState extends State<GyTextField> {
     final helperText = _hasError
         ? widget.error
         : widget.showCounter && widget.maxLength != null
-            ? '${_controller.text.characters.length} / ${widget.maxLength}'
-            : widget.helper;
+        ? '${_controller.text.characters.length} / ${widget.maxLength}'
+        : widget.helper;
 
     final helperColor = _hasError ? colors.error : colors.textSecondary;
 
@@ -169,10 +167,7 @@ class _GyTextFieldState extends State<GyTextField> {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (widget.label != null) ...[
-          Text(
-            widget.label!,
-            style: type.label.copyWith(color: labelColor),
-          ),
+          Text(widget.label!, style: type.label.copyWith(color: labelColor)),
           const SizedBox(height: 7),
         ],
         AnimatedContainer(
@@ -247,10 +242,7 @@ class _GyTextFieldState extends State<GyTextField> {
         ),
         if (helperText != null) ...[
           const SizedBox(height: 7),
-          Text(
-            helperText,
-            style: type.helper.copyWith(color: helperColor),
-          ),
+          Text(helperText, style: type.helper.copyWith(color: helperColor)),
         ],
       ],
     );

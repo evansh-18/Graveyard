@@ -43,8 +43,9 @@ void main() {
       expect(GyMotion.standard, Curves.easeOutCubic);
     });
 
-    testWidgets('falls back to the dark theme when none is provided',
-        (tester) async {
+    testWidgets('falls back to the dark theme when none is provided', (
+      tester,
+    ) async {
       late GyThemeData resolved;
       await tester.pumpWidget(
         MaterialApp(
@@ -141,8 +142,9 @@ void main() {
   });
 
   group('GyButton', () {
-    testWidgets('renders variants, sizes, icons, disabled, and loading',
-        (tester) async {
+    testWidgets('renders variants, sizes, icons, disabled, and loading', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         gyHarness(
           SingleChildScrollView(
@@ -228,8 +230,9 @@ void main() {
   });
 
   group('GyIconButton', () {
-    testWidgets('renders squircle and circular variants and sizes',
-        (tester) async {
+    testWidgets('renders squircle and circular variants and sizes', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         gyHarness(
           Wrap(
@@ -239,10 +242,7 @@ void main() {
                 variant: GyIconButtonVariant.filled,
                 onPressed: () {},
               ),
-              GyIconButton(
-                icon: Icons.favorite_border,
-                onPressed: () {},
-              ),
+              GyIconButton(icon: Icons.favorite_border, onPressed: () {}),
               GyIconButton(
                 icon: Icons.share_outlined,
                 variant: GyIconButtonVariant.outlined,
@@ -274,11 +274,7 @@ void main() {
                 size: GyIconButtonSize.lg,
                 onPressed: () {},
               ),
-              GyIconButton(
-                icon: Icons.star,
-                selected: true,
-                onPressed: () {},
-              ),
+              GyIconButton(icon: Icons.star, selected: true, onPressed: () {}),
             ],
           ),
         ),
@@ -290,9 +286,7 @@ void main() {
     testWidgets('taps when enabled', (tester) async {
       var taps = 0;
       await tester.pumpWidget(
-        gyHarness(
-          GyIconButton(icon: Icons.add, onPressed: () => taps++),
-        ),
+        gyHarness(GyIconButton(icon: Icons.add, onPressed: () => taps++)),
       );
       await tester.tap(find.byType(GyIconButton));
       expect(taps, 1);
@@ -300,7 +294,9 @@ void main() {
   });
 
   group('GyCard', () {
-    testWidgets('renders standard, slotted, and selected cards', (tester) async {
+    testWidgets('renders standard, slotted, and selected cards', (
+      tester,
+    ) async {
       var opened = 0;
       await tester.pumpWidget(
         gyHarness(
@@ -308,11 +304,7 @@ void main() {
             width: 720,
             child: Row(
               children: [
-                const Expanded(
-                  child: GyCard(
-                    child: Text('Standard card'),
-                  ),
-                ),
+                const Expanded(child: GyCard(child: Text('Standard card'))),
                 Expanded(
                   child: GyCard(
                     header: const Text('Night shift'),
@@ -348,8 +340,9 @@ void main() {
   });
 
   group('GyTextField', () {
-    testWidgets('shows label, hint, helper, error, prefix, suffix, counter',
-        (tester) async {
+    testWidgets('shows label, hint, helper, error, prefix, suffix, counter', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         gyHarness(
           const SingleChildScrollView(
@@ -419,8 +412,9 @@ void main() {
   });
 
   group('GyBadge', () {
-    testWidgets('renders counts, overflow, dots, status, and anchors',
-        (tester) async {
+    testWidgets('renders counts, overflow, dots, status, and anchors', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         gyHarness(
           Wrap(
@@ -440,7 +434,10 @@ void main() {
               const GyBadge.status('Beta', tone: GyTone.accent),
               GyBadge.wrap(
                 count: 3,
-                child: GyIconButton(icon: Icons.notifications_none, onPressed: () {}),
+                child: GyIconButton(
+                  icon: Icons.notifications_none,
+                  onPressed: () {},
+                ),
               ),
               const Row(
                 mainAxisSize: MainAxisSize.min,
@@ -468,8 +465,9 @@ void main() {
   });
 
   group('GyAvatar', () {
-    testWidgets('renders sizes, shapes, fallbacks, status, and group',
-        (tester) async {
+    testWidgets('renders sizes, shapes, fallbacks, status, and group', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         gyHarness(
           const SingleChildScrollView(
@@ -491,10 +489,7 @@ void main() {
                       shape: GyAvatarShape.squircle,
                       initials: 'GY',
                     ),
-                    GyAvatar(
-                      size: GyAvatarSize.lg,
-                      child: SizedBox.expand(),
-                    ),
+                    GyAvatar(size: GyAvatarSize.lg, child: SizedBox.expand()),
                     GyAvatar(size: GyAvatarSize.lg),
                     GyAvatar(
                       size: GyAvatarSize.lg,
@@ -555,15 +550,8 @@ void main() {
                     onSelected: (value) => setState(() => selected = value),
                   ),
                   const GyChip(label: 'Selected', selected: true),
-                  GyChip(
-                    label: 'Removable',
-                    onDeleted: () => deleted = true,
-                  ),
-                  GyChip(
-                    label: 'Both',
-                    selected: true,
-                    onDeleted: () {},
-                  ),
+                  GyChip(label: 'Removable', onDeleted: () => deleted = true),
+                  GyChip(label: 'Both', selected: true, onDeleted: () {}),
                   const GyChip(label: 'Disabled', enabled: false),
                   const GyChip(
                     label: 'Nearby',
@@ -637,109 +625,109 @@ void main() {
   });
 
   group('GyListTile', () {
-    testWidgets('renders grouped rows, selection, compact, and destructive',
-        (tester) async {
+    testWidgets('renders grouped rows, selection, compact, and destructive', (
+      tester,
+    ) async {
       var taps = 0;
       await tester.pumpWidget(
         gyHarness(
           SingleChildScrollView(
             child: SizedBox(
-            width: 560,
-            child: Column(
-              children: [
-                GyListGroup(
-                  children: [
-                    GyListTile(
-                      leading: const GyAvatar(
-                        initials: 'DI',
-                        status: GyAvatarStatus.online,
+              width: 560,
+              child: Column(
+                children: [
+                  GyListGroup(
+                    children: [
+                      GyListTile(
+                        leading: const GyAvatar(
+                          initials: 'DI',
+                          status: GyAvatarStatus.online,
+                        ),
+                        title: 'Devansh Indoriya',
+                        subtitle: 'Lead · Backend and mobile',
+                        trailing: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            GyBadge.count(3),
+                            Icon(Icons.chevron_right),
+                          ],
+                        ),
+                        onTap: () => taps++,
                       ),
-                      title: 'Devansh Indoriya',
-                      subtitle: 'Lead · Backend and mobile',
-                      trailing: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          GyBadge.count(3),
-                          Icon(Icons.chevron_right),
-                        ],
-                      ),
-                      onTap: () => taps++,
-                    ),
-                    const GyListTile(
-                      leading: GyAvatar(initials: 'AM'),
-                      title: 'Aarav Mehta',
-                      subtitle: 'Selected · active row',
-                      selected: true,
-                      trailing: Icon(Icons.check),
-                    ),
-                    const GyListTile(
-                      leading: GyAvatar(
-                        initials: 'MK',
-                        shape: GyAvatarShape.squircle,
-                      ),
-                      title: 'Mira Kapoor',
-                      subtitle: 'Design · squircle avatar',
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text('2:14 PM'),
-                          Icon(Icons.chevron_right),
-                        ],
-                      ),
-                    ),
-                    const GyListTile(
-                      leading: GyAvatar(initials: 'RK'),
-                      title: 'Rohan Khanna',
-                      subtitle: 'Pending invite',
-                      trailing: GyBadge.status('Pending', tone: GyTone.warning),
-                    ),
-                  ],
-                ),
-                GyListGroup(
-                  children: [
-                    GyListTile(
-                      dense: true,
-                      leading: const GyListIcon(icon: Icons.notifications_none),
-                      title: 'Notifications',
-                      trailing: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text('On'),
-                          Icon(Icons.chevron_right),
-                        ],
-                      ),
-                      onTap: () => taps++,
-                    ),
-                    const GyListTile(
-                      dense: true,
-                      selected: true,
-                      leading: GyListIcon(
-                        icon: Icons.dark_mode_outlined,
+                      const GyListTile(
+                        leading: GyAvatar(initials: 'AM'),
+                        title: 'Aarav Mehta',
+                        subtitle: 'Selected · active row',
                         selected: true,
+                        trailing: Icon(Icons.check),
                       ),
-                      title: 'Appearance',
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text('Dark'),
-                          Icon(Icons.chevron_right),
-                        ],
+                      const GyListTile(
+                        leading: GyAvatar(
+                          initials: 'MK',
+                          shape: GyAvatarShape.squircle,
+                        ),
+                        title: 'Mira Kapoor',
+                        subtitle: 'Design · squircle avatar',
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text('2:14 PM'),
+                            Icon(Icons.chevron_right),
+                          ],
+                        ),
                       ),
-                    ),
-                    const GyListTile(
-                      dense: true,
-                      destructive: true,
-                      leading: GyListIcon(
-                        icon: Icons.delete_outline,
-                        color: Color(0xFFF87171),
+                      const GyListTile(
+                        leading: GyAvatar(initials: 'RK'),
+                        title: 'Rohan Khanna',
+                        subtitle: 'Pending invite',
+                        trailing: GyBadge.status(
+                          'Pending',
+                          tone: GyTone.warning,
+                        ),
                       ),
-                      title: 'Delete account',
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                  GyListGroup(
+                    children: [
+                      GyListTile(
+                        dense: true,
+                        leading: const GyListIcon(
+                          icon: Icons.notifications_none,
+                        ),
+                        title: 'Notifications',
+                        trailing: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [Text('On'), Icon(Icons.chevron_right)],
+                        ),
+                        onTap: () => taps++,
+                      ),
+                      const GyListTile(
+                        dense: true,
+                        selected: true,
+                        leading: GyListIcon(
+                          icon: Icons.dark_mode_outlined,
+                          selected: true,
+                        ),
+                        title: 'Appearance',
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [Text('Dark'), Icon(Icons.chevron_right)],
+                        ),
+                      ),
+                      const GyListTile(
+                        dense: true,
+                        destructive: true,
+                        leading: GyListIcon(
+                          icon: Icons.delete_outline,
+                          color: Color(0xFFF87171),
+                        ),
+                        title: 'Delete account',
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
           ),
         ),
       );

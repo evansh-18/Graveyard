@@ -14,9 +14,9 @@ Widget gyHarness(
       theme: data.toThemeData(),
       builder: (context, navigator) {
         return MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            disableAnimations: disableAnimations,
-          ),
+          data: MediaQuery.of(
+            context,
+          ).copyWith(disableAnimations: disableAnimations),
           child: navigator!,
         );
       },
