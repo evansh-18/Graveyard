@@ -43,7 +43,7 @@ class GyPressable extends StatefulWidget {
   /// Whether to trigger a light haptic on tap.
   final bool haptic;
 
-  /// Whether to paint a spectral glow that intensifies on hover.
+  /// Whether to paint an accent glow that intensifies on hover.
   final bool glow;
 
   /// Spring used for scale and glow transitions.
@@ -152,7 +152,7 @@ class _GyPressableState extends State<GyPressable>
               ? null
               : [
                   BoxShadow(
-                    color: colors.accent.withValues(alpha: glowStrength),
+                    color: colors.accentLight.withValues(alpha: glowStrength),
                     blurRadius: 22,
                     spreadRadius: -6,
                   ),

@@ -6,7 +6,7 @@ import '../foundation/gy_theme.dart';
 import '../relics/gy_squircle_container.dart';
 
 /// Interactive squircle card that tilts in 3D toward the pointer and springs
-/// back to rest, with a spectral border spotlight.
+/// back to rest, with an accent border spotlight.
 class GyTiltCard extends StatefulWidget {
   const GyTiltCard({
     super.key,
@@ -171,10 +171,10 @@ class _GyTiltCardState extends State<GyTiltCard> with TickerProviderStateMixin {
                           ),
                           radius: 0.95,
                           colors: [
-                            colors.accent.withValues(
+                            colors.accentLight.withValues(
                               alpha: _active ? 0.22 : 0.0,
                             ),
-                            colors.accent.withValues(alpha: 0),
+                            colors.accentLight.withValues(alpha: 0),
                           ],
                         ),
                       ),

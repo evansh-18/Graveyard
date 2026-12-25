@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:graveyard/graveyard.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,17 +23,22 @@ void main() {
   group('GyTheme', () {
     test('dark tokens match the Relics spec', () {
       const colors = GyColors.dark;
-      expect(colors.canvas, const Color(0xFF0B0C0F));
-      expect(colors.surface, const Color(0xFF14161B));
-      expect(colors.raised, const Color(0xFF1C1F26));
-      expect(colors.neutral, const Color(0xFF23272F));
-      expect(colors.text, const Color(0xFFF4F5F7));
-      expect(colors.textSecondary, const Color(0xFF8E95A3));
-      expect(colors.accent, const Color(0xFF8B7CFF));
-      expect(colors.accentLight, const Color(0xFFA79BFF));
+      expect(colors.canvas, const Color(0xFF0A0A0A));
+      expect(colors.surface, const Color(0xFF191111));
+      expect(colors.raised, const Color(0xFF221718));
+      expect(colors.neutral, const Color(0xFF2F2122));
+      expect(colors.hairline, const Color(0xFF2F2122));
+      expect(colors.text, const Color(0xFFEDE3E1));
+      expect(colors.textSecondary, const Color(0xFFA18F8D));
+      expect(colors.accent, const Color(0xFF9B2226));
+      expect(colors.accentHover, const Color(0xFFD7263D));
+      expect(colors.accentLight, const Color(0xFFEA7275));
+      expect(colors.onAccent, const Color(0xFFFFFFFF));
       expect(colors.success, const Color(0xFF4ADE80));
       expect(colors.warning, const Color(0xFFF5B942));
-      expect(colors.error, const Color(0xFFF87171));
+      expect(colors.error, const Color(0xFFE0685C));
+      expect(GyColors.red500, const Color(0xFFD7263D));
+      expect(GyColors.redScale, hasLength(10));
     });
 
     test('spacing, radii, and motion tokens are defined', () {
@@ -79,6 +85,28 @@ void main() {
       );
       final decoration = container.decoration! as ShapeDecoration;
       expect(decoration.color, customAccent);
+    });
+
+    testWidgets('filled button hover uses the red-scale accent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        gyHarness(GyButton(label: 'Hover me', onPressed: () {})),
+      );
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await gesture.addPointer(location: Offset.zero);
+      addTearDown(gesture.removePointer);
+      await tester.pump();
+      await gesture.moveTo(tester.getCenter(find.text('Hover me')));
+      await tester.pump();
+      final container = tester.widget<AnimatedContainer>(
+        find.descendant(
+          of: find.byType(GyButton),
+          matching: find.byType(AnimatedContainer),
+        ),
+      );
+      final decoration = container.decoration! as ShapeDecoration;
+      expect(decoration.color, GyColors.dark.accentHover);
     });
   });
 
@@ -599,7 +627,7 @@ void main() {
                   label: 'PROJECTS',
                   icon: Icon(Icons.folder_outlined),
                   labelAlign: GyDividerLabelAlign.start,
-                  labelColor: Color(0xFFA79BFF),
+                  labelColor: Color(0xFFEA7275),
                 ),
                 SizedBox(
                   height: 44,
@@ -719,7 +747,7 @@ void main() {
                         destructive: true,
                         leading: GyListIcon(
                           icon: Icons.delete_outline,
-                          color: Color(0xFFF87171),
+                          color: Color(0xFFE0685C),
                         ),
                         title: 'Delete account',
                       ),

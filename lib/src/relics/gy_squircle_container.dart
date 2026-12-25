@@ -139,11 +139,11 @@ class GySquircleContainer extends StatelessWidget {
         fill = color;
         fillGradient =
             gradient ??
-            const LinearGradient(
-              begin: Alignment(-0.6, -1),
-              end: Alignment(0.8, 1),
-              colors: [Color(0xFF262A33), Color(0xFF14161B)],
-              stops: [0, 0.7],
+            LinearGradient(
+              begin: const Alignment(-0.6, -1),
+              end: const Alignment(0.8, 1),
+              colors: [colors.neutral, colors.surface],
+              stops: const [0, 0.7],
             );
         resolvedBorder = border ?? BorderSide(color: colors.hairline);
         resolvedShadows = shadows;
@@ -151,18 +151,12 @@ class GySquircleContainer extends StatelessWidget {
         fill = color ?? const Color(0x00000000);
         fillGradient = gradient;
         resolvedBorder =
-            border ??
-            const BorderSide(
-              color: Color.fromRGBO(255, 255, 255, 0.18),
-              width: 1.5,
-            );
+            border ?? BorderSide(color: colors.hairlineStrong, width: 1.5);
         resolvedShadows = shadows;
       case GySquircleVariant.elevated:
         fill = color ?? colors.raised;
         fillGradient = gradient;
-        resolvedBorder =
-            border ??
-            const BorderSide(color: Color.fromRGBO(255, 255, 255, 0.04));
+        resolvedBorder = border ?? BorderSide(color: colors.hairline);
         resolvedShadows =
             shadows ??
             const [

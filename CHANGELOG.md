@@ -1,3 +1,9 @@
+# 0.3.0
+
+* Replaced the violet Relics palette with a Crimson canvas and Oxblood
+  surfaces, type, and accent. Hover and charts use the red scale.
+* Added `GyColors.accentHover` and the `GyColors.redScale` tokens.
+
 # 0.2.0
 
 * Added Wraiths: spring-driven motion components, loaders, toasts, and
