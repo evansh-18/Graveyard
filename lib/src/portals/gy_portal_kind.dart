@@ -44,26 +44,16 @@ class GyPortalDefaults {
 
   /// Spring used when a portal does not override [curve].
   static SpringDescription springFor(GyPortalKind kind) {
-    switch (kind) {
-      case GyPortalKind.liquidRipple:
-      case GyPortalKind.circularInk:
-      case GyPortalKind.liquidMetaball:
-      case GyPortalKind.sharedHeroBlur:
-        return GySprings.gentle;
-      case GyPortalKind.genie:
-      case GyPortalKind.pageCurl:
-        return GySprings.snappy;
-      case GyPortalKind.burnDissolve:
-      case GyPortalKind.pixelateMorph:
-      case GyPortalKind.particleDisintegration:
-      case GyPortalKind.glassLensSweep:
-        return GySprings.stiff;
-    }
+    return GySprings.gentle;
   }
 
   /// Duration-based spring curve for [kind].
+  ///
+  /// [duration] is accepted so routes can pass their transition length. The
+  /// spring curve uses Graveyard's default 640 ms sample window so the motion
+  /// stays visible across the portal.
   static Curve curveFor(GyPortalKind kind, {Duration duration = duration}) {
-    return GySpringCurve(spring: springFor(kind), duration: duration);
+    return GySpringCurve(spring: springFor(kind));
   }
 
   /// Whether [kind] is anchored to a point or rect origin.

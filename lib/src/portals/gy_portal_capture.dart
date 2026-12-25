@@ -43,24 +43,55 @@ ui.Image? gySnapshotKey(GlobalKey key, {double pixelRatio = 1}) {
   );
 }
 
-/// Snapshots a parent surface that contains [context], used for route outgoing
-/// frames. Walks to the overlay, then to the nearest repaint boundary.
+bool _isAncestor(RenderObject ancestor, RenderObject node) {
+  RenderObject? current = node;
+  while (current != null) {
+    if (identical(current, ancestor)) {
+      return true;
+    }
+    final parent = current.parent;
+    current = parent is RenderObject ? parent : null;
+  }
+  return false;
+}
+
+/// Snapshots the previous route sitting under [context].
+///
+/// Each [ModalRoute] wraps its subtree in a [RepaintBoundary]. This walks the
+/// overlay, skips the current route, and captures the largest remaining
+/// boundary so portal shaders can sample the outgoing page.
 ui.Image? gySnapshotRouteBackground(
   BuildContext context, {
   double pixelRatio = 1,
 }) {
+  final current = gyFindRepaintBoundary(context.findRenderObject());
   final overlay = Overlay.maybeOf(context);
   final overlayObject = overlay?.context.findRenderObject();
-  final fromOverlay = gyFindRepaintBoundary(overlayObject);
-  final snapshot = gySnapshotBoundary(fromOverlay, pixelRatio: pixelRatio);
-  if (snapshot != null) {
-    return snapshot;
+  if (overlayObject == null) {
+    return null;
   }
-  final root = WidgetsBinding.instance.rootElement?.renderObject;
-  return gySnapshotBoundary(
-    gyFindRepaintBoundary(root),
-    pixelRatio: pixelRatio,
-  );
+
+  RenderRepaintBoundary? best;
+  var bestArea = 0.0;
+  void visit(RenderObject object) {
+    if (object is RenderRepaintBoundary &&
+        object.hasSize &&
+        !object.size.isEmpty &&
+        (current == null ||
+            (!identical(object, current) &&
+                !_isAncestor(current, object) &&
+                !_isAncestor(object, current)))) {
+      final area = object.size.width * object.size.height;
+      if (area > bestArea) {
+        bestArea = area;
+        best = object;
+      }
+    }
+    object.visitChildren(visit);
+  }
+
+  overlayObject.visitChildren(visit);
+  return gySnapshotBoundary(best, pixelRatio: pixelRatio);
 }
 
 /// Solid placeholder used when a sampler image is missing.

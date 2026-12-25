@@ -23,6 +23,7 @@ class GyPortalRoute<T> extends PageRoute<T> {
     super.settings,
     super.fullscreenDialog,
     super.requestFocus,
+    super.allowSnapshotting = false,
   })  : _duration = duration ?? GyPortalDefaults.duration,
         _reverseDuration =
             reverseDuration ?? duration ?? GyPortalDefaults.duration;

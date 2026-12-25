@@ -75,6 +75,7 @@ class _GyPortalTransitionState extends State<GyPortalTransition> {
   ui.Image? _placeholder;
   bool _assetsRequested = false;
   bool _reduceMotion = false;
+  bool _captured = false;
 
   @override
   void initState() {
@@ -161,13 +162,16 @@ class _GyPortalTransitionState extends State<GyPortalTransition> {
   }
 
   void _capture() {
-    final pixelRatio = MediaQuery.maybeDevicePixelRatioOf(context) ?? 1;
-    final incoming = gySnapshotKey(_incomingKey, pixelRatio: pixelRatio);
+    if (_captured && _from != null && _to != null) {
+      return;
+    }
+    // Capture at 1x to avoid readback stalls on web and during route pushes.
+    final incoming = gySnapshotKey(_incomingKey);
     ui.Image? outgoing;
     if (widget.outgoing != null) {
-      outgoing = gySnapshotKey(_outgoingKey, pixelRatio: pixelRatio);
+      outgoing = gySnapshotKey(_outgoingKey);
     } else if (widget.captureRouteBackground) {
-      outgoing = gySnapshotRouteBackground(context, pixelRatio: pixelRatio);
+      outgoing = gySnapshotRouteBackground(context);
     }
     if (incoming == null && outgoing == null) {
       return;
@@ -181,6 +185,7 @@ class _GyPortalTransitionState extends State<GyPortalTransition> {
         _to?.dispose();
         _to = incoming;
       }
+      _captured = _from != null && _to != null;
     });
   }
 
@@ -220,10 +225,10 @@ class _GyPortalTransitionState extends State<GyPortalTransition> {
       return widget.child;
     }
     if (!_inFlight && widget.animation.value <= 0) {
-      return widget.outgoing ?? const SizedBox.shrink();
+      return widget.outgoing ?? widget.child;
     }
 
-    if (_from == null || _to == null) {
+    if (!_captured) {
       _captureSoon();
     }
 
@@ -240,6 +245,7 @@ class _GyPortalTransitionState extends State<GyPortalTransition> {
 
     final snapshotsReady = _from != null && _to != null;
     final useShader = snapshotsReady && _shader != null;
+    final liveRouteFallback = widget.outgoing == null && !snapshotsReady;
 
     return ClipRect(
       child: Stack(
@@ -248,9 +254,7 @@ class _GyPortalTransitionState extends State<GyPortalTransition> {
           if (outgoing != null)
             Opacity(opacity: snapshotsReady ? 0 : 1, child: outgoing),
           Opacity(
-            opacity: snapshotsReady
-                ? 0
-                : (widget.outgoing == null ? 0 : progress),
+            opacity: snapshotsReady ? 0 : progress.clamp(0.0, 1.0),
             child: incoming,
           ),
           if (snapshotsReady)
@@ -280,7 +284,7 @@ class _GyPortalTransitionState extends State<GyPortalTransition> {
                       ),
               ),
             )
-          else
+          else if (!liveRouteFallback && _to != null)
             Positioned.fill(
               child: CustomPaint(
                 painter: GyPortalFallbackPainter(

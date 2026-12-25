@@ -117,6 +117,7 @@ class _PortalDemoState extends State<PortalDemo>
                 ? GyPortalTransition(
                     kind: widget.kind,
                     animation: _scrub,
+                    curve: GyPortalDefaults.curveFor(widget.kind),
                     origin: _origin,
                     outgoing: _pane(
                       context,
