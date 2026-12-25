@@ -1,0 +1,36 @@
+import 'dart:ui';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:graveyard_example/main.dart';
+
+void main() {
+  testWidgets('gallery opens and every Relics page renders', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const GraveyardGalleryApp());
+    expect(find.text('Squircle Container'), findsWidgets);
+    expect(find.text('GySquircleContainer'), findsOneWidget);
+
+    const pages = <String, String>{
+      'Button': 'Get started',
+      'Icon Button': 'TOOLBAR EXAMPLE',
+      'Card': 'Standard card',
+      'Text Field': 'you@example.com',
+      'Badge': 'Active',
+      'Avatar': 'STACKED GROUP',
+      'Chip': 'Favourites',
+      'Divider': 'HORIZONTAL HAIRLINE',
+      'List Tile': 'Devansh Indoriya',
+    };
+
+    for (final entry in pages.entries) {
+      await tester.tap(find.text(entry.key).first);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text(entry.value), findsWidgets);
+    }
+  });
+}
