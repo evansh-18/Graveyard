@@ -1,5 +1,5 @@
 name: graveyard
-description: Dark-first Flutter design system with continuous squircles, static Relics, and spring-driven Wraiths.
+description: Dark-first Flutter design system with continuous squircles, static Relics, spring-driven Wraiths, and shader Portals.
 version: 0.3.0
 homepage: https://github.com/evansh-18/Graveyard
 repository: https://github.com/evansh-18/Graveyard
@@ -43,3 +43,13 @@ flutter:
   shaders:
     - shaders/beam_rotate.frag
     - shaders/beam_blob.frag
+    - shaders/portal_liquid_ripple.frag
+    - shaders/portal_circular_ink.frag
+    - shaders/portal_burn_dissolve.frag
+    - shaders/portal_pixelate_morph.frag
+    - shaders/portal_genie.frag
+    - shaders/portal_liquid_metaball.frag
+    - shaders/portal_page_curl.frag
+    - shaders/portal_particle_disintegration.frag
+    - shaders/portal_glass_lens_sweep.frag
+    - shaders/portal_shared_hero_blur.frag
