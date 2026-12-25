@@ -47,8 +47,9 @@ void main() {
     expect(value, isFalse);
   });
 
-  testWidgets('jumps to the on state when reduced motion is enabled',
-      (tester) async {
+  testWidgets('jumps to the on state when reduced motion is enabled', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       gyHarness(
         GySpringSwitch(value: true, onChanged: (_) {}),

@@ -57,8 +57,10 @@ class _GyTiltCardState extends State<GyTiltCard> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _rx = GySpringDriver(vsync: this, spring: widget.spring)..controller.addListener(_tick);
-    _ry = GySpringDriver(vsync: this, spring: widget.spring)..controller.addListener(_tick);
+    _rx = GySpringDriver(vsync: this, spring: widget.spring)
+      ..controller.addListener(_tick);
+    _ry = GySpringDriver(vsync: this, spring: widget.spring)
+      ..controller.addListener(_tick);
   }
 
   void _tick() {
@@ -169,7 +171,9 @@ class _GyTiltCardState extends State<GyTiltCard> with TickerProviderStateMixin {
                           ),
                           radius: 0.95,
                           colors: [
-                            colors.accent.withValues(alpha: _active ? 0.22 : 0.0),
+                            colors.accent.withValues(
+                              alpha: _active ? 0.22 : 0.0,
+                            ),
                             colors.accent.withValues(alpha: 0),
                           ],
                         ),

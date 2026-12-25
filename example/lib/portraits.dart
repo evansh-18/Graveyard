@@ -12,25 +12,25 @@ class GyPortrait extends StatelessWidget {
   });
 
   const GyPortrait.violet({super.key})
-      : backgroundStart = const Color(0xFF3A3470),
-        backgroundEnd = const Color(0xFF1B1A33),
-        skin = const Color(0xFFE8C4A8),
-        hair = const Color(0xFF2A2233),
-        shirt = const Color(0xFF8B7CFF);
+    : backgroundStart = const Color(0xFF3A3470),
+      backgroundEnd = const Color(0xFF1B1A33),
+      skin = const Color(0xFFE8C4A8),
+      hair = const Color(0xFF2A2233),
+      shirt = const Color(0xFF8B7CFF);
 
   const GyPortrait.green({super.key})
-      : backgroundStart = const Color(0xFF1F4A44),
-        backgroundEnd = const Color(0xFF101F22),
-        skin = const Color(0xFFC68E6A),
-        hair = const Color(0xFF15171A),
-        shirt = const Color(0xFF4ADE80);
+    : backgroundStart = const Color(0xFF1F4A44),
+      backgroundEnd = const Color(0xFF101F22),
+      skin = const Color(0xFFC68E6A),
+      hair = const Color(0xFF15171A),
+      shirt = const Color(0xFF4ADE80);
 
   const GyPortrait.amber({super.key})
-      : backgroundStart = const Color(0xFF5A3A3A),
-        backgroundEnd = const Color(0xFF241A22),
-        skin = const Color(0xFFF0D2B8),
-        hair = const Color(0xFF6B3E2E),
-        shirt = const Color(0xFFF5B942);
+    : backgroundStart = const Color(0xFF5A3A3A),
+      backgroundEnd = const Color(0xFF241A22),
+      skin = const Color(0xFFF0D2B8),
+      hair = const Color(0xFF6B3E2E),
+      shirt = const Color(0xFFF5B942);
 
   final Color backgroundStart;
   final Color backgroundEnd;

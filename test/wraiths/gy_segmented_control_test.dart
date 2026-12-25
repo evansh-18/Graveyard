@@ -17,7 +17,11 @@ void main() {
                 value: value,
                 onChanged: (next) => setState(() => value = next),
                 segments: const [
-                  GySegment(value: 'day', label: 'Day', icon: Icons.wb_sunny_outlined),
+                  GySegment(
+                    value: 'day',
+                    label: 'Day',
+                    icon: Icons.wb_sunny_outlined,
+                  ),
                   GySegment(value: 'week', label: 'Week'),
                   GySegment(value: 'month', label: 'Month'),
                 ],
@@ -37,8 +41,9 @@ void main() {
     expect(find.text('Week'), findsOneWidget);
   });
 
-  testWidgets('reduced motion jumps the thumb without settling delay',
-      (tester) async {
+  testWidgets('reduced motion jumps the thumb without settling delay', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       gyHarness(
         SizedBox(

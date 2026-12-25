@@ -5,8 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'harness.dart';
 
 void main() {
-  testWidgets('expands and collapses with a spring height transition',
-      (tester) async {
+  testWidgets('expands and collapses with a spring height transition', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       gyHarness(
         const SizedBox(
@@ -48,10 +49,7 @@ void main() {
       gyHarness(
         const SizedBox(
           width: 320,
-          child: GyExpandable(
-            title: 'Instant',
-            child: Text('Visible'),
-          ),
+          child: GyExpandable(title: 'Instant', child: Text('Visible')),
         ),
         disableAnimations: true,
       ),
@@ -59,9 +57,6 @@ void main() {
     await tester.tap(find.text('Instant'));
     await tester.pump();
     expect(find.text('Visible'), findsOneWidget);
-    expect(
-      tester.getSize(find.byType(GyExpandable)).height,
-      greaterThan(40),
-    );
+    expect(tester.getSize(find.byType(GyExpandable)).height, greaterThan(40));
   });
 }

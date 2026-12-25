@@ -10,11 +10,7 @@ enum GySegmentedSize { sm, md, lg }
 
 /// One option in a [GySegmentedControl].
 class GySegment<T> {
-  const GySegment({
-    required this.value,
-    required this.label,
-    this.icon,
-  });
+  const GySegment({required this.value, required this.label, this.icon});
 
   /// Value reported when this segment is selected.
   final T value;
@@ -65,7 +61,9 @@ class _GySegmentedControlState<T> extends State<GySegmentedControl<T>>
   late final GySpringDriver _driver;
 
   int get _index {
-    final index = widget.segments.indexWhere((segment) => segment.value == widget.value);
+    final index = widget.segments.indexWhere(
+      (segment) => segment.value == widget.value,
+    );
     return index < 0 ? 0 : index;
   }
 
@@ -198,10 +196,12 @@ class _GySegmentedControlState<T> extends State<GySegmentedControl<T>>
                             Expanded(
                               child: _SegmentButton<T>(
                                 segment: widget.segments[i],
-                                selected: widget.segments[i].value == widget.value,
+                                selected:
+                                    widget.segments[i].value == widget.value,
                                 enabled: enabled,
                                 fontSize: _fontSize,
-                                onTap: () => widget.onChanged!(widget.segments[i].value),
+                                onTap: () =>
+                                    widget.onChanged!(widget.segments[i].value),
                               ),
                             ),
                         ],
@@ -240,8 +240,8 @@ class _SegmentButton<T> extends StatelessWidget {
     final color = !enabled
         ? colors.disabledText
         : selected
-            ? colors.accentLight
-            : colors.textSecondary;
+        ? colors.accentLight
+        : colors.textSecondary;
 
     return Semantics(
       button: true,
@@ -263,7 +263,9 @@ class _SegmentButton<T> extends StatelessWidget {
                 ],
                 Text(
                   segment.label,
-                  style: theme.typography.button(fontSize).copyWith(color: color),
+                  style: theme.typography
+                      .button(fontSize)
+                      .copyWith(color: color),
                 ),
               ],
             ),

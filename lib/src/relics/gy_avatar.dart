@@ -74,7 +74,7 @@ class GyAvatar extends StatelessWidget {
         fit: BoxFit.cover,
         width: dim,
         height: dim,
-        errorBuilder: (_, __, ___) => _fallback(colors, dim),
+        errorBuilder: (_, _, _) => _fallback(colors, dim),
       );
     } else {
       inner = _fallback(colors, dim);
@@ -157,11 +157,7 @@ class GyAvatar extends StatelessWidget {
       );
     }
     return Center(
-      child: Icon(
-        fallbackIcon,
-        size: dim * 0.5,
-        color: colors.textSecondary,
-      ),
+      child: Icon(fallbackIcon, size: dim * 0.5, color: colors.textSecondary),
     );
   }
 }
@@ -195,12 +191,7 @@ class GyAvatarGroup extends StatelessWidget {
     final items = <GyAvatar>[
       ...visible,
       if (overflow > 0)
-        GyAvatar(
-          initials: '+$overflow',
-          size: size,
-          extent: dim,
-          shape: shape,
-        ),
+        GyAvatar(initials: '+$overflow', size: size, extent: dim, shape: shape),
     ];
 
     if (items.isEmpty) {
@@ -235,9 +226,7 @@ class GyAvatarGroup extends StatelessWidget {
         borderRadius: avatar.shape == GyAvatarShape.squircle
             ? BorderRadius.circular(GyRadii.avatarSquircle(dim))
             : null,
-        boxShadow: [
-          BoxShadow(color: colors.avatarRing, spreadRadius: 3),
-        ],
+        boxShadow: [BoxShadow(color: colors.avatarRing, spreadRadius: 3)],
       ),
       child: GyAvatar(
         image: avatar.image,

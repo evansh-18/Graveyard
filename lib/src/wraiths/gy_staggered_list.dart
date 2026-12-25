@@ -84,11 +84,8 @@ class _GyStaggeredListState extends State<GyStaggeredList>
   void _rebuildDrivers() {
     for (var i = 0; i < widget.children.length; i++) {
       _drivers.add(
-        GySpringDriver(
-          vsync: this,
-          spring: widget.spring,
-          initialValue: 0,
-        )..controller.addListener(_tick),
+        GySpringDriver(vsync: this, spring: widget.spring)
+          ..controller.addListener(_tick),
       );
     }
   }
@@ -211,10 +208,7 @@ class _StaggeredChild extends StatelessWidget {
         : Offset(remaining * slideOffset, 0);
     return Opacity(
       opacity: progress,
-      child: Transform.translate(
-        offset: offset,
-        child: child,
-      ),
+      child: Transform.translate(offset: offset, child: child),
     );
   }
 }

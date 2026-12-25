@@ -5,14 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import 'harness.dart';
 
 void main() {
-  testWidgets('renders idle, loading, success, and error states', (tester) async {
+  testWidgets('renders idle, loading, success, and error states', (
+    tester,
+  ) async {
     await tester.pumpWidget(
-      gyHarness(
-        GyAnimatedButton(
-          label: 'Save',
-          onPressed: () {},
-        ),
-      ),
+      gyHarness(GyAnimatedButton(label: 'Save', onPressed: () {})),
     );
     expect(find.text('Save'), findsOneWidget);
 
@@ -59,12 +56,7 @@ void main() {
   testWidgets('taps only while idle', (tester) async {
     var taps = 0;
     await tester.pumpWidget(
-      gyHarness(
-        GyAnimatedButton(
-          label: 'Go',
-          onPressed: () => taps++,
-        ),
-      ),
+      gyHarness(GyAnimatedButton(label: 'Go', onPressed: () => taps++)),
     );
     await tester.tap(find.text('Go'));
     expect(taps, 1);
@@ -84,12 +76,7 @@ void main() {
 
   testWidgets('error shake progresses then settles', (tester) async {
     await tester.pumpWidget(
-      gyHarness(
-        GyAnimatedButton(
-          label: 'Save',
-          onPressed: () {},
-        ),
-      ),
+      gyHarness(GyAnimatedButton(label: 'Save', onPressed: () {})),
     );
     await tester.pumpWidget(
       gyHarness(
@@ -106,8 +93,9 @@ void main() {
     expect(find.text('Save'), findsOneWidget);
   });
 
-  testWidgets('reduced motion still shows success without throwing',
-      (tester) async {
+  testWidgets('reduced motion still shows success without throwing', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       gyHarness(
         GyAnimatedButton(

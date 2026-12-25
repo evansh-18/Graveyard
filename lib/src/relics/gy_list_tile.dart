@@ -35,8 +35,7 @@ class GyListTile extends StatelessWidget {
   final VoidCallback? onTap;
   final bool enabled;
 
-  bool get _compact =>
-      density == GyListTileDensity.compact || dense;
+  bool get _compact => density == GyListTileDensity.compact || dense;
 
   @override
   Widget build(BuildContext context) {
@@ -49,8 +48,8 @@ class GyListTile extends StatelessWidget {
     final titleColor = destructive
         ? colors.error
         : selected
-            ? colors.accentLight
-            : colors.text;
+        ? colors.accentLight
+        : colors.text;
 
     Widget tile = Container(
       height: height,
@@ -58,10 +57,7 @@ class GyListTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          if (leading != null) ...[
-            leading!,
-            SizedBox(width: gap),
-          ],
+          if (leading != null) ...[leading!, SizedBox(width: gap)],
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -135,21 +131,14 @@ class GyListTile extends StatelessWidget {
 
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
-        onTap: enabled ? onTap : null,
-        child: tile,
-      ),
+      child: InkWell(onTap: enabled ? onTap : null, child: tile),
     );
   }
 }
 
 /// Squircle surface that groups [GyListTile]s with hairline separators.
 class GyListGroup extends StatelessWidget {
-  const GyListGroup({
-    super.key,
-    required this.children,
-    this.width,
-  });
+  const GyListGroup({super.key, required this.children, this.width});
 
   final List<Widget> children;
   final double? width;
@@ -160,7 +149,7 @@ class GyListGroup extends StatelessWidget {
     final items = <Widget>[];
     for (var i = 0; i < children.length; i++) {
       if (i > 0) {
-        items.add(GyDivider(color: colors.hairline, thickness: 1));
+        items.add(GyDivider(color: colors.hairline));
       }
       items.add(children[i]);
     }
@@ -170,10 +159,7 @@ class GyListGroup extends StatelessWidget {
       radius: GyRadii.listGroup,
       color: colors.surface,
       border: BorderSide(color: colors.hairline),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: items,
-      ),
+      child: Column(mainAxisSize: MainAxisSize.min, children: items),
     );
   }
 }

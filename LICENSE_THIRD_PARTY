@@ -1,7 +1,7 @@
 lib/src/wraiths/border_beam/, lib/src/wraiths/gy_border_beam.dart,
-shaders/ and assets/beam-spec.json are a Flutter port of BorderBeamKit
-(https://github.com/Jakubantalik/Libraries.dev, commit 4eb9191), adapted
-for Graveyard UI squircle containers.
+shaders/, and assets/beam-spec.json include a Flutter border-beam
+implementation derived from BorderBeamKit
+(https://github.com/Jakubantalik/Libraries.dev, commit 4eb9191).
 
 MIT License
 

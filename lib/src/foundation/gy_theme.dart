@@ -4,11 +4,7 @@ import 'gy_theme_data.dart';
 
 /// Provides [GyThemeData] to Relics descendants.
 class GyTheme extends InheritedWidget {
-  const GyTheme({
-    super.key,
-    required this.data,
-    required super.child,
-  });
+  const GyTheme({super.key, required this.data, required super.child});
 
   final GyThemeData data;
 

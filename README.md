@@ -1,6 +1,12 @@
 # Graveyard UI
 
+[![pub package](https://img.shields.io/pub/v/graveyard.svg)](https://pub.dev/packages/graveyard)
+[![likes](https://img.shields.io/pub/likes/graveyard)](https://pub.dev/packages/graveyard/score)
+[![popularity](https://img.shields.io/pub/points/graveyard)](https://pub.dev/packages/graveyard/score)
+
 Dark-first Flutter design system with continuous iPhone-style squircles.
+
+![Relics gallery](https://raw.githubusercontent.com/evansh-18/Graveyard/main/screenshots/relics.png)
 
 **Relics** are the static interface components. **Wraiths** are the spring-driven animated counterparts. **Portals** are the shader-and-morph screen transitions. All three share the Graveyard visual identity — canvas `#0B0C0F`, spectral violet `#8B7CFF`, and true superellipse corners via `RoundedSuperellipseBorder`.
 
@@ -56,9 +62,11 @@ Use `GyPortalRoute` for drop-in screen transitions and `GyPortalSwitcher` for in
 
 ```yaml
 dependencies:
-  graveyard:
-    git:
-      url: https://github.com/evansh-18/Graveyard.git
+  graveyard: ^0.3.0
+```
+
+```bash
+flutter pub add graveyard
 ```
 
 Requires Flutter 3.32 or newer. Relics and Wraiths use Flutter's official `material_ui` library for Material primitives such as `InkWell`, `TextField`, and icons.

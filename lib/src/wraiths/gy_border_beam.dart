@@ -10,7 +10,7 @@ import '../foundation/gy_theme.dart';
 import 'border_beam/gy_beam_layers.dart';
 import 'border_beam/gy_beam_types.dart';
 
-export 'border_beam/gy_beam_types.dart';
+export 'border_beam/gy_beam_types.dart' show GyBeamTuning;
 
 /// The three glowing-border beam families.
 enum GyBorderBeamType {
@@ -30,7 +30,7 @@ enum GyBorderBeamColor { colorful, mono, ocean, sunset }
 /// Animated border beam around a card, button, or input.
 ///
 /// The travelling beam, shaders, spec, and layer math are the same as the
-/// original `border_beam` project. [borderRadius] must match the child's
+/// original `border_beam` project. [radius] must match the child's
 /// circular corner radius. For [GyBorderBeamType.pulse] with [pulseOutside],
 /// the child must be opaque and needs free space around it for the glow.
 ///
@@ -127,15 +127,15 @@ class GyBorderBeam extends StatefulWidget {
   final VoidCallback? onDeactivate;
 
   /// Loads shaders and the beam spec. Safe to call more than once.
-  static Future<void> precache() => GyBeamAssets.load();
+  static Future<void> precache() => _GyBeamAssets.load();
 
   @override
   State<GyBorderBeam> createState() => _GyBorderBeamState();
 }
 
 /// Shared shader and spec cache.
-class GyBeamAssets {
-  GyBeamAssets._();
+class _GyBeamAssets {
+  _GyBeamAssets._();
 
   static Json? spec;
   static ui.FragmentProgram? rotate;
@@ -243,9 +243,9 @@ class _GyBorderBeamState extends State<GyBorderBeam>
   @override
   void initState() {
     super.initState();
-    if (GyBeamAssets.spec != null &&
-        GyBeamAssets.rotate != null &&
-        GyBeamAssets.blob != null) {
+    if (_GyBeamAssets.spec != null &&
+        _GyBeamAssets.rotate != null &&
+        _GyBeamAssets.blob != null) {
       _ready();
     } else {
       GyBorderBeam.precache().then((_) {
@@ -255,11 +255,11 @@ class _GyBorderBeamState extends State<GyBorderBeam>
   }
 
   void _ready() {
-    if (GyBeamAssets.rotate == null || GyBeamAssets.blob == null) {
+    if (_GyBeamAssets.rotate == null || _GyBeamAssets.blob == null) {
       return;
     }
-    _rotate = GyBeamAssets.rotate!.fragmentShader();
-    _blob = GyBeamAssets.blob!.fragmentShader();
+    _rotate = _GyBeamAssets.rotate!.fragmentShader();
+    _blob = _GyBeamAssets.blob!.fragmentShader();
     if (widget.active) _setActive(true);
   }
 
@@ -389,7 +389,7 @@ class _BeamPainter extends CustomPainter {
 
     // Reduce Motion: a still highlight instead of a travelling beam.
     if (state._still) {
-      final beams = BeamLayers(GyBeamAssets.spec!, config);
+      final beams = BeamLayers(_GyBeamAssets.spec!, config);
       canvas.drawRRect(
         RRect.fromRectAndRadius(
           Offset.zero & size,
@@ -406,7 +406,7 @@ class _BeamPainter extends CustomPainter {
     }
 
     final layers = BeamLayers(
-      GyBeamAssets.spec!,
+      _GyBeamAssets.spec!,
       config,
     ).build(size.width, size.height, _now, fade);
 

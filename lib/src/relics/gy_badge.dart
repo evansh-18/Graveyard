@@ -31,9 +31,9 @@ class GyBadge extends StatelessWidget {
     this.neutral = false,
     this.child,
     this.alignment = Alignment.topRight,
-  })  : dot = false,
-        label = null,
-        tone = GyTone.accent;
+  }) : dot = false,
+       label = null,
+       tone = GyTone.accent;
 
   /// Small status dot.
   const GyBadge.dot({
@@ -41,11 +41,11 @@ class GyBadge extends StatelessWidget {
     this.tone = GyTone.accent,
     this.child,
     this.alignment = Alignment.topRight,
-  })  : count = null,
-        max = 99,
-        dot = true,
-        label = null,
-        neutral = false;
+  }) : count = null,
+       max = 99,
+       dot = true,
+       label = null,
+       neutral = false;
 
   /// Semantic status label such as Active, Pending, Error, or Beta.
   const GyBadge.status(
@@ -53,13 +53,13 @@ class GyBadge extends StatelessWidget {
     super.key,
     this.tone = GyTone.success,
     this.child,
-  })  : count = null,
-        max = 99,
-        dot = false,
-        neutral = false,
-        alignment = Alignment.topRight;
+  }) : count = null,
+       max = 99,
+       dot = false,
+       neutral = false,
+       alignment = Alignment.topRight;
 
-  /// Anchors [badge] to [child], typically an icon or avatar.
+  /// Anchors this badge to [child], typically an icon or avatar.
   factory GyBadge.wrap({
     required Widget child,
     Key? key,
@@ -112,11 +112,7 @@ class GyBadge extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         child!,
-        Positioned(
-          top: dot ? -2 : -6,
-          right: dot ? -2 : -8,
-          child: badge,
-        ),
+        Positioned(top: dot ? -2 : -6, right: dot ? -2 : -8, child: badge),
       ],
     );
   }
@@ -151,9 +147,7 @@ class _GyBadgeMark extends StatelessWidget {
         decoration: BoxDecoration(
           color: colors.tone(tone),
           shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(color: colors.canvas, spreadRadius: 2.5),
-          ],
+          boxShadow: [BoxShadow(color: colors.canvas, spreadRadius: 2.5)],
         ),
       );
     }
@@ -208,9 +202,7 @@ class _GyBadgeMark extends StatelessWidget {
         color: bg,
         borderRadius: BorderRadius.circular(11),
         border: neutral ? Border.all(color: colors.hairlineStrong) : null,
-        boxShadow: [
-          BoxShadow(color: colors.canvas, spreadRadius: 2.5),
-        ],
+        boxShadow: [BoxShadow(color: colors.canvas, spreadRadius: 2.5)],
       ),
       alignment: Alignment.center,
       child: Text(

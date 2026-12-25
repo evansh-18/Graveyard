@@ -133,8 +133,9 @@ class GyIconButton extends StatelessWidget {
       child: InkWell(
         customBorder: gyShapeBorder(radius: _radius, circular: circular),
         onTap: _disabled ? null : onPressed,
-        mouseCursor:
-            _disabled ? SystemMouseCursors.basic : SystemMouseCursors.click,
+        mouseCursor: _disabled
+            ? SystemMouseCursors.basic
+            : SystemMouseCursors.click,
         child: button,
       ),
     );

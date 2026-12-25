@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'harness.dart';
 
 GyPortalRoute<void> _routeFor(GyPortalKind kind, {Object? origin}) {
-  final WidgetBuilder builder = (context) {
+  Widget builder(BuildContext context) {
     return Scaffold(
       body: Center(
         child: TextButton(
@@ -14,7 +14,7 @@ GyPortalRoute<void> _routeFor(GyPortalKind kind, {Object? origin}) {
         ),
       ),
     );
-  };
+  }
 
   switch (kind) {
     case GyPortalKind.liquidRipple:

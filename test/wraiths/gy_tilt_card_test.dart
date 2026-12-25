@@ -5,15 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import 'harness.dart';
 
 void main() {
-  testWidgets('renders on a squircle container and tilts on drag',
-      (tester) async {
+  testWidgets('renders on a squircle container and tilts on drag', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       gyHarness(
-        const GyTiltCard(
-          width: 220,
-          height: 140,
-          child: Text('Wraith'),
-        ),
+        const GyTiltCard(width: 220, height: 140, child: Text('Wraith')),
       ),
     );
     expect(find.text('Wraith'), findsOneWidget);
@@ -26,10 +23,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 40));
 
     final transform = tester.widget<Transform>(
-      find.descendant(
-        of: find.byType(GyTiltCard),
-        matching: find.byType(Transform),
-      ).first,
+      find
+          .descendant(
+            of: find.byType(GyTiltCard),
+            matching: find.byType(Transform),
+          )
+          .first,
     );
     expect(transform.transform, isNot(Matrix4.identity()));
 
@@ -40,11 +39,7 @@ void main() {
   testWidgets('reduced motion still tracks without throwing', (tester) async {
     await tester.pumpWidget(
       gyHarness(
-        const GyTiltCard(
-          width: 180,
-          height: 120,
-          child: Text('Still tilt'),
-        ),
+        const GyTiltCard(width: 180, height: 120, child: Text('Still tilt')),
         disableAnimations: true,
       ),
     );

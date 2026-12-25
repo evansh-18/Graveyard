@@ -241,7 +241,7 @@ class _PortalDemoState extends State<PortalDemo>
 }
 
 GyPortalRoute<void> _routeFor(GyPortalKind kind, {Object? origin}) {
-  final WidgetBuilder builder = (context) {
+  Widget builder(BuildContext context) {
     final theme = GyTheme.of(context);
     return Scaffold(
       backgroundColor: theme.colors.canvas,

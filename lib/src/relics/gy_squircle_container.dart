@@ -44,10 +44,10 @@ class GySquircleContainer extends StatelessWidget {
     this.radius,
     this.clipBehavior = Clip.antiAlias,
     this.onTap,
-  })  : variant = GySquircleVariant.solid,
-        gradient = null,
-        border = null,
-        shadows = null;
+  }) : variant = GySquircleVariant.solid,
+       gradient = null,
+       border = null,
+       shadows = null;
 
   /// Subtle top-lit gradient for depth.
   const GySquircleContainer.gradient({
@@ -62,10 +62,10 @@ class GySquircleContainer extends StatelessWidget {
     this.radius,
     this.clipBehavior = Clip.antiAlias,
     this.onTap,
-  })  : variant = GySquircleVariant.gradient,
-        color = null,
-        border = null,
-        shadows = null;
+  }) : variant = GySquircleVariant.gradient,
+       color = null,
+       border = null,
+       shadows = null;
 
   /// Transparent fill with a stronger hairline.
   const GySquircleContainer.bordered({
@@ -80,10 +80,10 @@ class GySquircleContainer extends StatelessWidget {
     this.radius,
     this.clipBehavior = Clip.antiAlias,
     this.onTap,
-  })  : variant = GySquircleVariant.bordered,
-        color = null,
-        gradient = null,
-        shadows = null;
+  }) : variant = GySquircleVariant.bordered,
+       color = null,
+       gradient = null,
+       shadows = null;
 
   /// Raised surface with a soft drop shadow.
   const GySquircleContainer.elevated({
@@ -99,9 +99,9 @@ class GySquircleContainer extends StatelessWidget {
     this.radius,
     this.clipBehavior = Clip.antiAlias,
     this.onTap,
-  })  : variant = GySquircleVariant.elevated,
-        gradient = null,
-        border = null;
+  }) : variant = GySquircleVariant.elevated,
+       gradient = null,
+       border = null;
 
   final Widget? child;
   final double? width;
@@ -137,7 +137,8 @@ class GySquircleContainer extends StatelessWidget {
         resolvedShadows = shadows;
       case GySquircleVariant.gradient:
         fill = color;
-        fillGradient = gradient ??
+        fillGradient =
+            gradient ??
             const LinearGradient(
               begin: Alignment(-0.6, -1),
               end: Alignment(0.8, 1),
@@ -149,7 +150,8 @@ class GySquircleContainer extends StatelessWidget {
       case GySquircleVariant.bordered:
         fill = color ?? const Color(0x00000000);
         fillGradient = gradient;
-        resolvedBorder = border ??
+        resolvedBorder =
+            border ??
             const BorderSide(
               color: Color.fromRGBO(255, 255, 255, 0.18),
               width: 1.5,
@@ -158,9 +160,11 @@ class GySquircleContainer extends StatelessWidget {
       case GySquircleVariant.elevated:
         fill = color ?? colors.raised;
         fillGradient = gradient;
-        resolvedBorder = border ??
+        resolvedBorder =
+            border ??
             const BorderSide(color: Color.fromRGBO(255, 255, 255, 0.04));
-        resolvedShadows = shadows ??
+        resolvedShadows =
+            shadows ??
             const [
               BoxShadow(
                 color: Color.fromRGBO(0, 0, 0, 0.95),
@@ -205,11 +209,7 @@ class GySquircleContainer extends StatelessWidget {
     if (onTap != null) {
       box = Material(
         type: MaterialType.transparency,
-        child: InkWell(
-          customBorder: shape,
-          onTap: onTap,
-          child: box,
-        ),
+        child: InkWell(customBorder: shape, onTap: onTap, child: box),
       );
     }
 

@@ -151,7 +151,9 @@ class _GySpringSwitchState extends State<GySpringSwitch>
                       width: thumbWidth,
                       height: _thumb,
                       decoration: ShapeDecoration(
-                        color: widget.enabled ? colors.text : colors.disabledIcon,
+                        color: widget.enabled
+                            ? colors.text
+                            : colors.disabledIcon,
                         shape: gySquircleBorder(radius: _thumb / 2),
                       ),
                     ),
