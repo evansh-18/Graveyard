@@ -1,6 +1,6 @@
 name: graveyard
-description: Graveyard UI — a dark-first Flutter design system with continuous iPhone-style squircles. Relics is the first category of static components.
-version: 0.1.0
+description: Graveyard UI — a dark-first Flutter design system with continuous iPhone-style squircles. Relics are static components; Wraiths are spring-driven motion.
+version: 0.2.0
 homepage: https://github.com/evansh-18/Graveyard
 repository: https://github.com/evansh-18/Graveyard
 issue_tracker: https://github.com/evansh-18/Graveyard/issues

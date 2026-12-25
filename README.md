@@ -2,7 +2,7 @@
 
 Dark-first Flutter design system with continuous iPhone-style squircles.
 
-The first category is **Relics**: ten static interface components with the Graveyard visual identity — canvas `#0B0C0F`, spectral violet `#8B7CFF`, and true superellipse corners via `RoundedSuperellipseBorder`.
+**Relics** are the static interface components. **Wraiths** are the spring-driven animated counterparts. Both share the Graveyard visual identity — canvas `#0B0C0F`, spectral violet `#8B7CFF`, and true superellipse corners via `RoundedSuperellipseBorder`.
 
 ## Relics
 
@@ -19,6 +19,21 @@ The first category is **Relics**: ten static interface components with the Grave
 | `GyDivider` | Hairlines, labels, and vertical rules |
 | `GyListTile` | Rows grouped in `GyListGroup` |
 
+## Wraiths
+
+| Component | Role |
+| --- | --- |
+| `GyAnimatedCounter` | Spring rolling digits and numeric transitions |
+| `GyPressable` | Spring scale, hover glow, and optional haptics |
+| `GyAnimatedButton` | Press feedback with idle / loading / success / error morphs |
+| `GySegmentedControl` | Squircle pill whose thumb glides on a spring |
+| `GySpringSwitch` | Stretching thumb toggle with a violet track glow |
+| `GyExpandable` | Accordion with spring height, fade, and chevron |
+| `GyTiltCard` | 3D pointer tilt and spectral border spotlight |
+| `GyDynamicToast` | Dynamic-island banner with overlay helpers |
+| `GyStaggeredList` | Cascading spring slide and fade |
+| `GySkeleton` | Shimmer placeholder plus `GyDotsLoader`, `GyPulseLoader`, `GyRingLoader` |
+
 ## Install
 
 ```yaml
@@ -28,7 +43,7 @@ dependencies:
       url: https://github.com/evansh-18/Graveyard.git
 ```
 
-Requires Flutter 3.32 or newer. Relics uses Flutter's official `material_ui` library for Material primitives such as `InkWell`, `TextField`, and icons.
+Requires Flutter 3.32 or newer. Relics and Wraiths use Flutter's official `material_ui` library for Material primitives such as `InkWell`, `TextField`, and icons.
 
 ## Quick start
 
@@ -57,11 +72,54 @@ void main() {
 }
 ```
 
-Import `package:graveyard/relics.dart` if you only want the Relics widgets.
+Import `package:graveyard/relics.dart` or `package:graveyard/wraiths.dart` if you only want one category.
+
+## Wraiths usage
+
+```dart
+GyAnimatedCounter(
+  value: balance,
+  prefix: r'$',
+  fractionDigits: 2,
+);
+
+GyPressable(
+  onTap: openVault,
+  child: GySquircleContainer(child: Text('Open')),
+);
+
+GyAnimatedButton(
+  label: 'Save',
+  state: saveState,
+  onPressed: save,
+);
+
+GySegmentedControl<String>(
+  value: range,
+  onChanged: (value) => setState(() => range = value),
+  segments: const [
+    GySegment(value: 'day', label: 'Day'),
+    GySegment(value: 'week', label: 'Week'),
+  ],
+);
+
+GySpringSwitch(
+  value: haunting,
+  onChanged: (value) => setState(() => haunting = value),
+);
+
+GyDynamicToast.show(
+  context,
+  title: 'Relic archived',
+  tone: GyTone.success,
+);
+```
+
+Wraiths default to `GySprings.snappy`, `bouncy`, `gentle`, or `stiff`. Pass a custom `SpringDescription` to override. When `MediaQuery.disableAnimationsOf(context)` is true, motion jumps to the end state and loaders render a static frame.
 
 ## Foundation
 
-`GyTheme` / `GyThemeData` expose token classes for color, spacing, radii, typography, and motion. Relics read those tokens, so a host app can restyle the kit from one place.
+`GyTheme` / `GyThemeData` expose token classes for color, spacing, radii, typography, motion, and springs. Relics and Wraiths read those tokens, so a host app can restyle the kit from one place.
 
 ## Example
 
@@ -70,13 +128,13 @@ cd example
 flutter run
 ```
 
-The gallery walks through every Relics component and variant.
+The gallery walks through every Relics and Wraiths component and variant.
 
 ## Roadmap
 
-1. **Relics** — static components (this release)
-2. Motion — transitions, press, and shared-element movement
-3. Overlays — sheets, dialogs, menus, and toasts
+1. **Relics** — static components
+2. **Wraiths** — spring motion, press, counters, toasts, and loaders (this release)
+3. Overlays — sheets, dialogs, and menus
 4. Navigation — bars, rails, and tabs
 5. Data display — tables, stats, and charts
 

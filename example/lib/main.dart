@@ -2,6 +2,7 @@ import 'package:graveyard/graveyard.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'portraits.dart';
+import 'wraiths_gallery.dart';
 
 void main() {
   runApp(const GraveyardGalleryApp());
@@ -34,6 +35,7 @@ class GalleryHome extends StatefulWidget {
 
 class _GalleryHomeState extends State<GalleryHome> {
   int _index = 0;
+  bool _wraiths = false;
   String _filter = 'All';
   bool _cardSelected = true;
   String _bio = '';
@@ -42,7 +44,7 @@ class _GalleryHomeState extends State<GalleryHome> {
   final _password = TextEditingController(text: 'graveyard');
   final _username = TextEditingController(text: 'grave yard');
 
-  static const _pages = [
+  static const _relicPages = [
     ('01', 'Squircle Container', 'GySquircleContainer'),
     ('02', 'Button', 'GyButton'),
     ('03', 'Icon Button', 'GyIconButton'),
@@ -54,6 +56,22 @@ class _GalleryHomeState extends State<GalleryHome> {
     ('09', 'Divider', 'GyDivider'),
     ('10', 'List Tile', 'GyListTile'),
   ];
+
+  static const _wraithPages = [
+    ('01', 'Animated Counter', 'GyAnimatedCounter'),
+    ('02', 'Pressable', 'GyPressable'),
+    ('03', 'Animated Button', 'GyAnimatedButton'),
+    ('04', 'Segmented Control', 'GySegmentedControl'),
+    ('05', 'Spring Switch', 'GySpringSwitch'),
+    ('06', 'Expandable', 'GyExpandable'),
+    ('07', 'Tilt Card', 'GyTiltCard'),
+    ('08', 'Dynamic Toast', 'GyDynamicToast'),
+    ('09', 'Staggered List', 'GyStaggeredList'),
+    ('10', 'Skeleton & Loaders', 'GySkeleton'),
+  ];
+
+  List<(String, String, String)> get _pages =>
+      _wraiths ? _wraithPages : _relicPages;
 
   @override
   void dispose() {
@@ -120,9 +138,22 @@ class _GalleryHomeState extends State<GalleryHome> {
                       ),
                     ),
                     const Spacer(),
-                    Text(
-                      'RELICS  ·  V1',
-                      style: theme.typography.overline,
+                    GyChip(
+                      label: 'Relics',
+                      selected: !_wraiths,
+                      onSelected: (_) => setState(() {
+                        _wraiths = false;
+                        _index = 0;
+                      }),
+                    ),
+                    const SizedBox(width: 8),
+                    GyChip(
+                      label: 'Wraiths',
+                      selected: _wraiths,
+                      onSelected: (_) => setState(() {
+                        _wraiths = true;
+                        _index = 0;
+                      }),
                     ),
                   ],
                 ),
@@ -199,6 +230,9 @@ class _GalleryHomeState extends State<GalleryHome> {
   }
 
   Widget _buildPage() {
+    if (_wraiths) {
+      return WraithsGalleryPage(index: _index);
+    }
     switch (_index) {
       case 0:
         return const _SquirclePage();
